@@ -24,7 +24,10 @@ def verify(dump, manifest, expect_custom=True):
     if "Disassembly of section" not in text:
         raise ValueError("Expected objdump instruction disassembly")
     for line in text.splitlines():
-        match = re.match(r"^\s*([0-9a-fA-F]+):\s+([0-9a-fA-F]{8})\s+", line)
+        # GNU objdump separates decoded instruction text with a tab. Data
+        # symbols in executable sections have hex/ASCII rows instead, even
+        # with -d; these must never be interpreted as CUSTOM0 instructions.
+        match = re.match(r"^\s*([0-9a-fA-F]+):\s+([0-9a-fA-F]{8})[ ]*\t\S+", line)
         if not match:
             continue
         address, encoded = match.groups()
