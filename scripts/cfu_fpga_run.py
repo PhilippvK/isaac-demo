@@ -5,11 +5,66 @@ import argparse
 import fcntl
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import select
 import subprocess
 import sys
 import time
+
+
+class ContainerUART:
+    """Capture an explicitly passed UART, with acknowledged boundary flushing."""
+    def __init__(self, port, image):
+        device = str(Path(port).resolve())
+        helper = Path(__file__).parent / 'fpga_syn/firmware/uart_stream.py'
+        self.process = subprocess.Popen([
+            'docker', 'run', '--rm', '-i', '--device', device+':/dev/isaac_uart',
+            '--user', f'{os.getuid()}:{os.getgid()}', '--group-add', str(os.stat(device).st_gid),
+            '-v', str(helper.resolve())+':/uart_stream.py:ro', '--entrypoint', 'python3',
+            image, '/uart_stream.py', '/dev/isaac_uart', '--control'],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        try:
+            self._ack(b'ISAAC_UART_READY\n')
+        except BaseException:
+            self.__exit__(None, None, None)
+            raise
+
+    def _ack(self, marker):
+        data = bytearray()
+        deadline = time.monotonic()+30
+        while time.monotonic() < deadline:
+            data.extend(self.read(65536))
+            if marker in data:
+                return
+            if self.process.poll() is not None:
+                break
+        raise RuntimeError('UART helper failed to acknowledge capture boundary')
+
+    @property
+    def in_waiting(self):
+        return 65536
+
+    def read(self, size):
+        fd = self.process.stdout.fileno()
+        return os.read(fd, size) if select.select([fd], [], [], .1)[0] else b''
+
+    def reset_input_buffer(self):
+        self.process.stdin.write(b'FLUSH\n')
+        self.process.stdin.flush()
+        self._ack(b'ISAAC_UART_FLUSHED\n')
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.process.terminate()
+        try:
+            self.process.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            self.process.kill()
+            self.process.wait()
 
 
 def main():
@@ -21,6 +76,7 @@ def main():
     parser.add_argument("--port", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--timeout", type=int, default=120)
+    parser.add_argument("--uart-container", help="Existing Python image for device-group UART access")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9]+", args.board_serial) or args.timeout <= 0:
         parser.error("Invalid board serial or timeout")
@@ -29,7 +85,7 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     # Serialize programming and serial capture for this physical board.
-    lock = open("/tmp/isaac-cfu-board-" + args.board_serial + ".lock", "a")
+    lock = open(f"/tmp/isaac-arty-{os.getuid()}-{args.board_serial}.lock", "a")
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     bitstream = args.bitstream.resolve()
     begin_marker, ready_marker = output / "capture.begin", output / "capture.ready"
@@ -72,8 +128,9 @@ close_hw_manager
     data = bytearray()
     capture_started = False
     try:
-        uart = serial.Serial(args.port, 115200, timeout=0.1, exclusive=True)
-    except serial.SerialException as error:
+        uart = (ContainerUART(args.port, args.uart_container) if args.uart_container else
+                serial.Serial(args.port, 115200, timeout=0.1, exclusive=True))
+    except (serial.SerialException, OSError, RuntimeError) as error:
         report.update(status="serial_access_failed", error=str(error), programming_started=False)
         record.write_text(json.dumps(report, indent=2) + "\n")
         print(str(error), file=sys.stderr)

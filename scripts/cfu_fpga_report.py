@@ -32,6 +32,10 @@ def extract(build):
     if not clock:
         raise ValueError("Missing implemented system clock constraint")
     result.update(system_period_ns=float(clock[1]), constrained_frequency_mhz=float(clock[2]))
+    result['timing_checks'] = {
+        name: int(count) for name, count in re.findall(
+            r'^\d+\. checking (\w+) \((\d+)\)', timing_text, re.MULTILINE)
+    }
     cfu = re.search(r"^\|\s*Cfu\s*\|\s*Cfu\s*\|([^\n]+)", hierarchy.read_text(), re.MULTILINE)
     if cfu:
         cells = [float(value.strip()) for value in cfu[1].split("|") if value.strip()]
