@@ -1,0 +1,28 @@
+{
+  "board_serial": "210319C08AE1",
+  "serial_port": "/dev/serial/by-id/usb-Digilent_Digilent_USB_Device_210319C08AE1-if01-port0",
+  "baudrate": 115200,
+  "programming": "volatile SRAM; no flash writes",
+  "bitstream_sha256": "5b26b668b99836b29ad9a36395de07bc41dad663a1daf0c0911838a341566b22",
+  "command": [
+    "/nas/ei/share/tools/xilinx/Vivado/2024.1/bin/vivado",
+    "-mode",
+    "batch",
+    "-nojournal",
+    "-nolog",
+    "-source",
+    "/tmp/cfu-sequence-fpga-20261120/round4/hardware/program.tcl",
+    "-tclargs",
+    "/tmp/cfu-sequence-fpga-20261120/round4/soc/gateware/digilent_arty.bit",
+    "/tmp/cfu-sequence-fpga-20261120/round4/hardware/capture.begin",
+    "/tmp/cfu-sequence-fpga-20261120/round4/hardware/capture.ready"
+  ],
+  "validation": true,
+  "status": "passed",
+  "program_returncode": 0,
+  "metrics": {
+    "cycles": 4618944,
+    "instructions": 3169267
+  },
+  "programming_boundary_acknowledged": true
+}

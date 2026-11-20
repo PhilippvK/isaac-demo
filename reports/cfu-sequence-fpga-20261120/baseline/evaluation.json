@@ -1,0 +1,8 @@
+{
+  "variant": "baseline",
+  "evaluation": "/tmp/cfu-sequence-sha256-20261120-v3",
+  "clock_hz": 50000000,
+  "baseline_cpu": "same full+cfu+debug CPU; baseline firmware executes no CFUs",
+  "digest_verification": "all 32 bytes, outside measured region",
+  "workload": "475 repetitions of Embench nettle-sha256"
+}
