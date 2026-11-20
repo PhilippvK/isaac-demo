@@ -1,0 +1,5 @@
+run,cycles,instructions,validation,cpu_variant,runner,measurement
+reference-baseline,5574216,4179652,True,full+cfu+debug,verilator,benchmark call plus counter-read overhead
+reference-extended,5400136,3657412,True,full+cfu+debug,verilator,benchmark call plus counter-read overhead
+pipeline-baseline,5574216,4179652,True,full+cfu+debug,verilator,benchmark call plus counter-read overhead
+pipeline-extended,5922376,3657412,True,full+cfu+debug,verilator,benchmark call plus counter-read overhead

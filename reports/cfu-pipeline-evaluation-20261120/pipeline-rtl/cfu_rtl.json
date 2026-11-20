@@ -1,0 +1,86 @@
+{
+  "instructions": {
+    "XIsaac.CUSTOM4": {
+      "function_id": 4,
+      "tree_sha256": "2ee7f50da6fb4d3daa824a5ca53590491ae800bb19b925213cdac4906d9d46b5",
+      "source_sha256": "9e5686269c06a13bef17e084fe70d1ead6ce5d4c7f31f9585c8999c75a96e84c",
+      "pipeline_operations": [
+        {
+          "operation": "SRLI",
+          "node_id": 15,
+          "stage": 0,
+          "weight": 1,
+          "arrival_weight": 1
+        },
+        {
+          "operation": "XOR",
+          "node_id": 0,
+          "stage": 1,
+          "weight": 1,
+          "arrival_weight": 1
+        }
+      ],
+      "pipeline_register_bits": 64,
+      "response_latency_cycles": 2
+    },
+    "XIsaac.CUSTOM5": {
+      "function_id": 5,
+      "tree_sha256": "8514d2b7ad4d668bd72dba456f06a81e6616dcbbda72c6965ea7fb34e8571b8d",
+      "source_sha256": "62e02a795d3dc452cb502b9d7e33f8ccad0b67f512f47db88052d50692ce0775",
+      "pipeline_operations": [
+        {
+          "operation": "XOR",
+          "node_id": 13,
+          "stage": 0,
+          "weight": 1,
+          "arrival_weight": 1
+        },
+        {
+          "operation": "ANDI",
+          "node_id": 5,
+          "stage": 1,
+          "weight": 1,
+          "arrival_weight": 1
+        }
+      ],
+      "pipeline_register_bits": 64,
+      "response_latency_cycles": 2
+    },
+    "XIsaac.CUSTOM6": {
+      "function_id": 6,
+      "tree_sha256": "884d0bf3463987a4d2675b60b61f51237fdba70d027ac4c669ffbbfeb2737174",
+      "source_sha256": "4e1bce6694c911f45d711d3e8d26411d48967b12e5736f16650cb1b7a70ab566",
+      "pipeline_operations": [
+        {
+          "operation": "SLLI",
+          "node_id": 3,
+          "stage": 0,
+          "weight": 1,
+          "arrival_weight": 1
+        },
+        {
+          "operation": "ADD",
+          "node_id": 2,
+          "stage": 1,
+          "weight": 1,
+          "arrival_weight": 1
+        }
+      ],
+      "pipeline_register_bits": 64,
+      "response_latency_cycles": 2
+    }
+  },
+  "response_latency_cycles": 2,
+  "response_capacity": 1,
+  "unknown_function_result": 0,
+  "rtl_sha256": "cb4bd417e61dd8ac7e049daf813f8e7d15f7e1f1a54c308e8ee25052e14703e9",
+  "verification": "not yet verified",
+  "pipeline": {
+    "default_weight": 1,
+    "weights": {},
+    "stage_budget": 1,
+    "mode": "single_in_flight",
+    "initiation_interval_cycles": 2,
+    "register_bits": 192
+  }
+}

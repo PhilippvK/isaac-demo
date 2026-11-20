@@ -1,0 +1,26 @@
+// DateTime: 20261021T203125, Sub: 2, Name: CUSTOM6, Inputs: 2, Outputs: 1
+
+import "RV32I.core_desc"
+
+InstructionSet MySet extends RV32I {
+    instructions {
+        CUSTOM6 {
+            operands: {
+                unsigned<5> rd [[is_reg]] [[reg_class="GPR"]] [[reg_type="s32"]] [[out]];
+                unsigned<5> rs1 [[is_reg]] [[reg_class="GPR"]] [[reg_type="s32"]] [[in]];
+                unsigned<5> rs2 [[is_reg]] [[reg_class="GPR"]] [[reg_type="s32"]] [[in]];
+            }
+            encoding: auto;
+            assembly: {"custom6", "{name(rd)}, {name(rs1)}, {name(rs2)}"};
+            behavior: {
+                unsigned<32> rs1_val=X[rs1];
+                unsigned<32> rs2_val=X[rs2];
+                unsigned<32> outp0=(unsigned<32>)(((signed<32>)rs2_val+(signed<32>)(unsigned<32>)(((unsigned<32>)rs1_val<<(unsigned<32>)(2)))));
+                if (rd != 0) { X[rd]=outp0; }
+                
+            }
+        }
+        
+
+    }
+}

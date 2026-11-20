@@ -1,0 +1,11 @@
+{
+  "static_encoding_validation": "passed",
+  "disassembly": "/tmp/cfu-pipeline-evaluation-20261120/baseline.dump",
+  "disassembly_sha256": "2d833bb3b9f92b7e9fbc0059307d0782e9328ce782e06d4eaa928529d12ce9b1",
+  "manifest": "/var/tmp/ga87puy/isaac-demo-new/out/embench_iot/crc32/20261021T203031/work/cfu_manifest.json",
+  "manifest_sha256": "419428e19dd68fa754d484790008b8a7ee9d2cbd14817db668cd966d4eaba1ec",
+  "static_custom_instruction_count": 0,
+  "instruction_counts": {},
+  "sites": [],
+  "execution_validation": "not checked by this verifier"
+}

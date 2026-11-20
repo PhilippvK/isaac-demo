@@ -1,0 +1,3 @@
+pipeline:
+  stage_budget: 1
+  default_weight: 1
