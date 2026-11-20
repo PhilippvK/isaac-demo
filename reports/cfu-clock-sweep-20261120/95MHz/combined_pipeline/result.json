@@ -1,0 +1,58 @@
+{
+  "frequency_mhz": 95,
+  "actual_frequency_mhz": 94.118,
+  "variant": "combined_pipeline",
+  "build_returncode": 0,
+  "timing_feasible": true,
+  "measured_cycles_at_50mhz": 4425736,
+  "estimated_runtime_ms": 47.02326866274252,
+  "physical": {
+    "luts": 2796.0,
+    "flip_flops": 2389.0,
+    "bram_tiles": 41.0,
+    "dsps": 4.0,
+    "wns_ns": 0.481,
+    "tns_ns": 0.0,
+    "whs_ns": 0.026,
+    "timing_met": true,
+    "system_period_ns": 10.625,
+    "constrained_frequency_mhz": 94.118,
+    "timing_checks": {
+      "no_clock": 0,
+      "constant_clock": 0,
+      "pulse_width_clock": 0,
+      "unconstrained_internal_endpoints": 0,
+      "no_input_delay": 2,
+      "no_output_delay": 1,
+      "multiple_clock": 0,
+      "generated_clocks": 0,
+      "loops": 0,
+      "partial_input_delay": 0,
+      "partial_output_delay": 0,
+      "latch_loops": 0
+    },
+    "cfu_hierarchy_attribution": {
+      "luts": 154.0,
+      "logic_luts": 154.0,
+      "lutram": 0.0,
+      "srl": 0.0,
+      "flip_flops": 266.0,
+      "ramb36": 0.0,
+      "ramb18": 0.0,
+      "dsps": 0.0
+    },
+    "report_sha256": {
+      "/tmp/cfu-clock-sweep-refine-20261120/95MHz/combined_pipeline/soc/gateware/digilent_arty_utilization_place.rpt": "b6c58a124f80392eae3a7f09cd15622920f879138ed93461ab96c7401e08bb74",
+      "/tmp/cfu-clock-sweep-refine-20261120/95MHz/combined_pipeline/soc/gateware/digilent_arty_timing.rpt": "1a8bcf7e87aa620ddd6205842baff19b544b1e4ccbadee453e42eebb0a3a42ba",
+      "/tmp/cfu-clock-sweep-refine-20261120/95MHz/combined_pipeline/soc/gateware/digilent_arty_utilization_hierarchical_place.rpt": "0c38d6166cf722cafa084e0ad4f94c8a25909e722b8ffc99bc9d2cd277924662"
+    },
+    "resource_stage": "post-placement",
+    "timing_stage": "post-route",
+    "frequency_note": "Verified constrained frequency when timing_met; no Fmax claim"
+  },
+  "runtime_note": "Fixed-cycle estimate; no hardware run at this frequency",
+  "inputs_sha256": {
+    "/var/tmp/ga87puy/isaac-demo-new/reports/cfu-sequence-fpga-20261120/combined_pipeline/cfu.sv": "6d92e3aeb2d472316b4e4c0eb17c2497b76c30c453e2a14f5a77a11f1488c62f",
+    "/var/tmp/ga87puy/isaac-demo-new/reports/cfu-sequence-fpga-20261120/combined_pipeline/firmware/firmware.bin": "dd4f39d97778e30ff27418291468ee2626f98354f10b4f10b150ebf1a3e15fb7"
+  }
+}

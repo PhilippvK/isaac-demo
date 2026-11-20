@@ -1,0 +1,332 @@
+{
+  "points": [
+    {
+      "frequency_mhz": 50,
+      "actual_frequency_mhz": 50,
+      "variant": "combined",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4306997,
+      "estimated_runtime_ms": 86.13994,
+      "wns_ns": 1.236,
+      "whs_ns": 0.045,
+      "tns_ns": 0.0,
+      "luts": 2780.0,
+      "flip_flops": 2225.0,
+      "functional_setup": {
+        "slack_ns": 8.147,
+        "source": "builder_grant_reg/C",
+        "destination": "main_ram_reg_2_0_7/WEA[0]"
+      }
+    },
+    {
+      "frequency_mhz": 50,
+      "actual_frequency_mhz": 50,
+      "variant": "combined_pipeline",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4425736,
+      "estimated_runtime_ms": 88.51472,
+      "wns_ns": 1.236,
+      "whs_ns": 0.035,
+      "tns_ns": 0.0,
+      "luts": 2795.0,
+      "flip_flops": 2388.0,
+      "functional_setup": {
+        "slack_ns": 8.134,
+        "source": "VexRiscv/decode_to_execute_RS1_reg[13]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_cache/banks_0_reg/ADDRBWRADDR[14]"
+      }
+    },
+    {
+      "frequency_mhz": 60,
+      "variant": "combined",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4306997,
+      "estimated_runtime_ms": 71.78328333333333,
+      "actual_frequency_mhz": 60.0,
+      "wns_ns": 1.213,
+      "whs_ns": 0.026,
+      "tns_ns": 0.0,
+      "luts": 2781.0,
+      "flip_flops": 2229.0,
+      "functional_setup": {
+        "slack_ns": 5.176,
+        "source": "VexRiscv/decode_to_execute_RS1_reg[17]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_cache/ways_0_tags_reg/ADDRARDADDR[10]"
+      }
+    },
+    {
+      "frequency_mhz": 60,
+      "variant": "combined_pipeline",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4425736,
+      "estimated_runtime_ms": 73.76226666666666,
+      "actual_frequency_mhz": 60.0,
+      "wns_ns": 1.244,
+      "whs_ns": 0.024,
+      "tns_ns": 0.0,
+      "luts": 2794.0,
+      "flip_flops": 2393.0,
+      "functional_setup": {
+        "slack_ns": 5.985,
+        "source": "VexRiscv/decode_to_execute_RS2_reg[2]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_cache/banks_0_reg/ADDRBWRADDR[9]"
+      }
+    },
+    {
+      "frequency_mhz": 70,
+      "variant": "combined",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4306997,
+      "estimated_runtime_ms": 61.91327535398548,
+      "actual_frequency_mhz": 69.565,
+      "wns_ns": 1.248,
+      "whs_ns": 0.032,
+      "tns_ns": 0.0,
+      "luts": 2782.0,
+      "flip_flops": 2229.0,
+      "functional_setup": {
+        "slack_ns": 3.057,
+        "source": "VexRiscv/decode_to_execute_RS2_reg[0]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_cache/ways_0_tags_reg/ADDRARDADDR[7]"
+      }
+    },
+    {
+      "frequency_mhz": 70,
+      "variant": "combined_pipeline",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4425736,
+      "estimated_runtime_ms": 63.62015381298067,
+      "actual_frequency_mhz": 69.565,
+      "wns_ns": 1.248,
+      "whs_ns": 0.05,
+      "tns_ns": 0.0,
+      "luts": 2796.0,
+      "flip_flops": 2393.0,
+      "functional_setup": {
+        "slack_ns": 2.919,
+        "source": "VexRiscv/decode_to_execute_RS2_reg[0]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_cache/banks_0_reg/ADDRBWRADDR[8]"
+      }
+    },
+    {
+      "frequency_mhz": 80,
+      "variant": "combined",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4306997,
+      "estimated_runtime_ms": 53.8374625,
+      "actual_frequency_mhz": 80.0,
+      "wns_ns": 1.249,
+      "whs_ns": 0.066,
+      "tns_ns": 0.0,
+      "luts": 2775.0,
+      "flip_flops": 2221.0,
+      "functional_setup": {
+        "slack_ns": 1.579,
+        "source": "VexRiscv/decode_to_execute_RS2_reg[0]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_cache/ways_0_tags_reg/ADDRARDADDR[11]"
+      }
+    },
+    {
+      "frequency_mhz": 80,
+      "variant": "combined_pipeline",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4425736,
+      "estimated_runtime_ms": 55.3217,
+      "actual_frequency_mhz": 80.0,
+      "wns_ns": 1.218,
+      "whs_ns": 0.038,
+      "tns_ns": 0.0,
+      "luts": 2795.0,
+      "flip_flops": 2385.0,
+      "functional_setup": {
+        "slack_ns": 1.787,
+        "source": "VexRiscv/decode_to_execute_INSTRUCTION_reg[7]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_cache/banks_0_reg/ADDRBWRADDR[13]"
+      }
+    },
+    {
+      "frequency_mhz": 85,
+      "variant": "combined",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4306997,
+      "estimated_runtime_ms": 51.14530168267804,
+      "actual_frequency_mhz": 84.211,
+      "wns_ns": 0.95,
+      "whs_ns": 0.035,
+      "tns_ns": 0.0,
+      "luts": 2769.0,
+      "flip_flops": 2229.0,
+      "functional_setup": {
+        "slack_ns": 0.95,
+        "source": "VexRiscv/decode_to_execute_INSTRUCTION_reg[7]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_cache/banks_0_reg/ADDRBWRADDR[11]"
+      }
+    },
+    {
+      "frequency_mhz": 85,
+      "variant": "combined_pipeline",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4425736,
+      "estimated_runtime_ms": 52.555319376328505,
+      "actual_frequency_mhz": 84.211,
+      "wns_ns": 0.941,
+      "whs_ns": 0.046,
+      "tns_ns": 0.0,
+      "luts": 2770.0,
+      "flip_flops": 2393.0,
+      "functional_setup": {
+        "slack_ns": 0.941,
+        "source": "VexRiscv/decode_to_execute_RS2_reg[0]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_cache/banks_0_reg/ADDRBWRADDR[14]"
+      }
+    },
+    {
+      "frequency_mhz": 90,
+      "variant": "combined",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4306997,
+      "estimated_runtime_ms": 47.85552222222222,
+      "actual_frequency_mhz": 90.0,
+      "wns_ns": 1.056,
+      "whs_ns": 0.035,
+      "tns_ns": 0.0,
+      "luts": 2777.0,
+      "flip_flops": 2227.0,
+      "functional_setup": {
+        "slack_ns": 1.056,
+        "source": "VexRiscv/decode_to_execute_RS2_reg[0]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_cache/ways_0_tags_reg/ADDRARDADDR[8]"
+      }
+    },
+    {
+      "frequency_mhz": 90,
+      "variant": "combined_pipeline",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4425736,
+      "estimated_runtime_ms": 49.174844444444446,
+      "actual_frequency_mhz": 90.0,
+      "wns_ns": 0.352,
+      "whs_ns": 0.035,
+      "tns_ns": 0.0,
+      "luts": 2798.0,
+      "flip_flops": 2391.0,
+      "functional_setup": {
+        "slack_ns": 0.352,
+        "source": "VexRiscv/decode_to_execute_INSTRUCTION_reg[15]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_cache/banks_0_reg/ADDRBWRADDR[14]"
+      }
+    },
+    {
+      "frequency_mhz": 95,
+      "variant": "combined",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4306997,
+      "estimated_runtime_ms": 45.7616715187318,
+      "actual_frequency_mhz": 94.118,
+      "wns_ns": 0.848,
+      "whs_ns": 0.042,
+      "tns_ns": 0.0,
+      "luts": 2780.0,
+      "flip_flops": 2225.0,
+      "functional_setup": {
+        "slack_ns": 0.848,
+        "source": "VexRiscv/decode_to_execute_INSTRUCTION_reg[17]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_cache/banks_0_reg/ADDRBWRADDR[14]"
+      }
+    },
+    {
+      "frequency_mhz": 95,
+      "variant": "combined_pipeline",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4425736,
+      "estimated_runtime_ms": 47.02326866274252,
+      "actual_frequency_mhz": 94.118,
+      "wns_ns": 0.481,
+      "whs_ns": 0.026,
+      "tns_ns": 0.0,
+      "luts": 2796.0,
+      "flip_flops": 2389.0,
+      "functional_setup": {
+        "slack_ns": 0.481,
+        "source": "VexRiscv/decode_to_execute_INSTRUCTION_reg[15]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_cache/banks_0_reg/ADDRBWRADDR[12]"
+      }
+    },
+    {
+      "frequency_mhz": 100,
+      "variant": "combined",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4306997,
+      "estimated_runtime_ms": 43.06997,
+      "actual_frequency_mhz": 100.0,
+      "wns_ns": 0.515,
+      "whs_ns": 0.103,
+      "tns_ns": 0.0,
+      "luts": 2790.0,
+      "flip_flops": 2227.0,
+      "functional_setup": {
+        "slack_ns": 0.515,
+        "source": "VexRiscv/decode_to_execute_SRC1_CTRL_reg[1]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_cache/banks_0_reg/ADDRBWRADDR[12]"
+      }
+    },
+    {
+      "frequency_mhz": 100,
+      "variant": "combined_pipeline",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4425736,
+      "estimated_runtime_ms": 44.25736,
+      "actual_frequency_mhz": 100.0,
+      "wns_ns": 0.637,
+      "whs_ns": 0.035,
+      "tns_ns": 0.0,
+      "luts": 2799.0,
+      "flip_flops": 2391.0,
+      "functional_setup": {
+        "slack_ns": 0.637,
+        "source": "VexRiscv/decode_to_execute_INSTRUCTION_reg[15]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[19]/R"
+      }
+    }
+  ],
+  "best_feasible": {
+    "combined": {
+      "frequency_mhz": 100,
+      "variant": "combined",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4306997,
+      "estimated_runtime_ms": 43.06997,
+      "actual_frequency_mhz": 100.0,
+      "wns_ns": 0.515,
+      "whs_ns": 0.103,
+      "tns_ns": 0.0,
+      "luts": 2790.0,
+      "flip_flops": 2227.0,
+      "functional_setup": {
+        "slack_ns": 0.515,
+        "source": "VexRiscv/decode_to_execute_SRC1_CTRL_reg[1]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_cache/banks_0_reg/ADDRBWRADDR[12]"
+      }
+    },
+    "combined_pipeline": {
+      "frequency_mhz": 100,
+      "variant": "combined_pipeline",
+      "timing_feasible": true,
+      "measured_cycles_at_50mhz": 4425736,
+      "estimated_runtime_ms": 44.25736,
+      "actual_frequency_mhz": 100.0,
+      "wns_ns": 0.637,
+      "whs_ns": 0.035,
+      "tns_ns": 0.0,
+      "luts": 2799.0,
+      "flip_flops": 2391.0,
+      "functional_setup": {
+        "slack_ns": 0.637,
+        "source": "VexRiscv/decode_to_execute_INSTRUCTION_reg[15]/C",
+        "destination": "VexRiscv/IBusCachedPlugin_fetchPc_pcReg_reg[19]/R"
+      }
+    }
+  },
+  "runtime_basis": "50 MHz board-measured cycles divided by target MHz; higher-clock runtimes are estimates",
+  "programming": "No board access or programming in this sweep"
+}

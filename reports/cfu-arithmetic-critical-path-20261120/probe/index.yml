@@ -1,0 +1,33 @@
+candidates:
+- artifacts:
+    cdsl: /tmp/cfu-arithmetic-probe-20261120/MUL_MADD_CHAIN3.core_desc
+    tree: /tmp/cfu-arithmetic-probe-20261120/MUL_MADD_CHAIN3.pkl
+  properties:
+    '#Branches': 0
+    '#Instrs': 5
+    '#Loads': 0
+    '#Mems': 0
+    '#Stores': 0
+    '#Terminators': 0
+    EncodingPolicy: cfu
+    InstrName: MUL_MADD_CHAIN3
+    OperandDirs:
+    - OUT
+    - IN
+    - IN
+    OperandEncBits:
+    - 5
+    - 5
+    - 5
+    OperandNames:
+    - rd
+    - a
+    - b
+    OperandRegClasses:
+    - GPR
+    - GPR
+    - GPR
+    OperandTypes:
+    - REG
+    - REG
+    - REG

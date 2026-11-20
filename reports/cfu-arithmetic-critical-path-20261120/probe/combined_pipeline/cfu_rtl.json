@@ -1,0 +1,63 @@
+{
+  "instructions": {
+    "XIsaac.MUL_MADD_CHAIN3": {
+      "function_id": 0,
+      "tree_sha256": "8181928db6723cc9e1836117b3550bd5b44b77b58a41dad0a9c2d8000635ce9a",
+      "source_sha256": "4691a0ba5291d3391fa6a0f8e1b8cbe88182f1285b4bc5d1acb5c36b35867d5a",
+      "pipeline_operations": [
+        {
+          "operation": "MUL",
+          "node_id": -1,
+          "stage": 0,
+          "weight": 3,
+          "arrival_weight": 3
+        },
+        {
+          "operation": "ADD",
+          "node_id": -1,
+          "stage": 0,
+          "weight": 1,
+          "arrival_weight": 4
+        },
+        {
+          "operation": "MUL",
+          "node_id": -1,
+          "stage": 1,
+          "weight": 3,
+          "arrival_weight": 3
+        },
+        {
+          "operation": "ADD",
+          "node_id": -1,
+          "stage": 1,
+          "weight": 1,
+          "arrival_weight": 4
+        },
+        {
+          "operation": "MUL",
+          "node_id": -1,
+          "stage": 2,
+          "weight": 3,
+          "arrival_weight": 3
+        }
+      ],
+      "pipeline_register_bits": 160,
+      "response_latency_cycles": 3
+    }
+  },
+  "response_latency_cycles": 3,
+  "response_capacity": 1,
+  "unknown_function_result": 0,
+  "rtl_sha256": "119d44904485d1643873e34fca76dc0399473b2f3785f65edba42cdc5a23f0c1",
+  "verification": "not yet verified",
+  "pipeline": {
+    "default_weight": 1,
+    "weights": {
+      "MUL": 3
+    },
+    "stage_budget": 4,
+    "mode": "single_in_flight",
+    "initiation_interval_cycles": 3,
+    "register_bits": 160
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "requested_mhz": 75,
+  "variant": "combined_pipeline",
+  "build_returncode": 0,
+  "physical": {
+    "luts": 2728.0,
+    "flip_flops": 2189.0,
+    "bram_tiles": 41.0,
+    "dsps": 13.0,
+    "wns_ns": 1.246,
+    "tns_ns": 0.0,
+    "whs_ns": 0.035,
+    "timing_met": true,
+    "system_period_ns": 13.333,
+    "constrained_frequency_mhz": 75.0,
+    "timing_checks": {
+      "no_clock": 0,
+      "constant_clock": 0,
+      "pulse_width_clock": 0,
+      "unconstrained_internal_endpoints": 0,
+      "no_input_delay": 2,
+      "no_output_delay": 1,
+      "multiple_clock": 0,
+      "generated_clocks": 0,
+      "loops": 0,
+      "partial_input_delay": 0,
+      "partial_output_delay": 0,
+      "latch_loops": 0
+    },
+    "cfu_hierarchy_attribution": {
+      "luts": 117.0,
+      "logic_luts": 117.0,
+      "lutram": 0.0,
+      "srl": 0.0,
+      "flip_flops": 63.0,
+      "ramb36": 0.0,
+      "ramb18": 0.0,
+      "dsps": 9.0
+    },
+    "report_sha256": {
+      "/tmp/cfu-arithmetic-timing-20261120/75MHz/combined_pipeline/soc/gateware/digilent_arty_utilization_place.rpt": "45a9784df44bf44fdd5e7fa16e5457e634706043fc939b8131ebfaefb0ae36b7",
+      "/tmp/cfu-arithmetic-timing-20261120/75MHz/combined_pipeline/soc/gateware/digilent_arty_timing.rpt": "c5492bc65e01ba9ba3b5dc413f051c039a2e07590e1c2662a543797a95084c41",
+      "/tmp/cfu-arithmetic-timing-20261120/75MHz/combined_pipeline/soc/gateware/digilent_arty_utilization_hierarchical_place.rpt": "12b26147c6791819f486201b4482b3176227705085ee218d35a33187992bf2db"
+    },
+    "resource_stage": "post-placement",
+    "timing_stage": "post-route",
+    "frequency_note": "Verified constrained frequency when timing_met; no Fmax claim"
+  },
+  "worst_functional_setup_path": {
+    "slack_ns": 1.495,
+    "source": "VexRiscv/decode_to_execute_RS1_reg[2]/C",
+    "destination": "Cfu/op0.v2/B[13]"
+  },
+  "worst_functional_path_has_cfu_endpoint": true,
+  "probe_simulation": {
+    "passed": true,
+    "vectors": 260,
+    "response_latency_cycles": 3,
+    "multiplies": 3,
+    "adds": 2,
+    "diagnostic_only": true,
+    "rtl_sha256": "119d44904485d1643873e34fca76dc0399473b2f3785f65edba42cdc5a23f0c1"
+  },
+  "scope": "Synthetic existing-instruction DAG; timing experiment only, no program runtime or board execution"
+}
