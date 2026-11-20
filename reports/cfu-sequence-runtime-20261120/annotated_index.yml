@@ -1,0 +1,271 @@
+candidates:
+- artifacts:
+    cdsl: /tmp/cfu-sequence-sha256-20261120-v3/inputs/SHA_CH3.core_desc
+    tree: /tmp/cfu-sequence-sha256-20261120-v3/inputs/SHA_CH3.pkl
+  metrics:
+    enc_weight: 0.001953125
+    estimated_reduction_metric_basis: instruction_count_estimate
+    estimated_reduction_rel: 0.0
+    instruction_reduction_per_invocation_rel: 0.33333333333333337
+    instruction_savings_per_invocation: 1
+    instructions_per_invocation: 2
+    measured_instruction_reduction_rel: 0.00667927694065007
+    measured_runtime_reduction_rel: 0.018604655038629958
+    runtime_metric_basis: cycles
+    score: 0.0
+    sequence_program_measurements:
+    - &id003
+      cpu_variant: full+cfu+debug
+      cycles: 7066283
+      instruction_reduction_rel: 0.00667927694065007
+      instructions: 3955867
+      measurement: benchmark call plus counter-read overhead
+      measurement_scope: program_candidate_set
+      operations:
+      - SHA_CH3
+      pipeline: false
+      runner: verilator
+      runtime_metric_basis: cycles
+      runtime_reduction_rel: 0.018604655038629958
+      validation: true
+      variant: choice3
+    util_metric_basis: instruction_count_estimate
+    util_score: 0.0
+  properties:
+    '#Branches': 0
+    '#Instrs': 3
+    '#Loads': 0
+    '#Mems': 0
+    '#Stores': 0
+    '#Terminators': 0
+    EncodingPolicy: cfu_sequence
+    InstrName: SHA_CH3
+    OperandDirs:
+    - OUT
+    - IN
+    - IN
+    - IN
+    OperandEncBits:
+    - 5
+    - 5
+    - 5
+    - 5
+    OperandNames:
+    - rd
+    - a
+    - b
+    - c
+    OperandRegClasses:
+    - GPR
+    - GPR
+    - GPR
+    - GPR
+    OperandTypes:
+    - REG
+    - REG
+    - REG
+    - REG
+- artifacts:
+    cdsl: /tmp/cfu-sequence-sha256-20261120-v3/inputs/SHA_MAJ3.core_desc
+    tree: /tmp/cfu-sequence-sha256-20261120-v3/inputs/SHA_MAJ3.pkl
+  metrics:
+    enc_weight: 0.001953125
+    estimated_reduction_metric_basis: instruction_count_estimate
+    estimated_reduction_rel: 0.0302849323993486
+    instruction_reduction_per_invocation_rel: 0.5
+    instruction_savings_per_invocation: 2
+    instructions_per_invocation: 2
+    measured_instruction_reduction_rel: 0.022661832477205657
+    measured_runtime_reduction_rel: 0.04247607823127031
+    runtime_metric_basis: cycles
+    score: 28.869670054045592
+    sequence_program_measurements:
+    - &id004
+      cpu_variant: full+cfu+debug
+      cycles: 6894403
+      instruction_reduction_rel: 0.022661832477205657
+      instructions: 3892217
+      measurement: benchmark call plus counter-read overhead
+      measurement_scope: program_candidate_set
+      operations:
+      - SHA_MAJ3
+      pipeline: false
+      runner: verilator
+      runtime_metric_basis: cycles
+      runtime_reduction_rel: 0.04247607823127031
+      validation: true
+      variant: majority3
+    - &id001
+      cpu_variant: full+cfu+debug
+      cycles: 4306997
+      instruction_reduction_rel: 0.2363986945780091
+      instructions: 3041017
+      measurement: benchmark call plus counter-read overhead
+      measurement_scope: program_candidate_set
+      operations:
+      - SHA_MAJ3
+      - SHA_ROUND4
+      pipeline: false
+      runner: verilator
+      runtime_metric_basis: cycles
+      runtime_reduction_rel: 0.4018259944354641
+      validation: true
+      variant: combined
+    - &id002
+      cpu_variant: full+cfu+debug
+      cycles: 4425736
+      instruction_reduction_rel: 0.2363986945780091
+      instructions: 3041017
+      measurement: benchmark call plus counter-read overhead
+      measurement_scope: program_candidate_set
+      operations:
+      - SHA_MAJ3
+      - SHA_ROUND4
+      pipeline: true
+      runner: verilator
+      runtime_metric_basis: cycles
+      runtime_reduction_rel: 0.38533501864729247
+      validation: true
+      variant: combined_pipeline
+    util_metric_basis: instruction_count_estimate
+    util_score: 0.0563860743243078
+  properties:
+    '#Branches': 0
+    '#Instrs': 4
+    '#Loads': 0
+    '#Mems': 0
+    '#Stores': 0
+    '#Terminators': 0
+    EncodingPolicy: cfu_sequence
+    InstrName: SHA_MAJ3
+    OperandDirs:
+    - OUT
+    - IN
+    - IN
+    - IN
+    OperandEncBits:
+    - 5
+    - 5
+    - 5
+    - 5
+    OperandNames:
+    - rd
+    - a
+    - b
+    - c
+    OperandRegClasses:
+    - GPR
+    - GPR
+    - GPR
+    - GPR
+    OperandTypes:
+    - REG
+    - REG
+    - REG
+    - REG
+- artifacts:
+    cdsl: /tmp/cfu-sequence-sha256-20261120-v3/inputs/SHA_ROUND4.core_desc
+    tree: /tmp/cfu-sequence-sha256-20261120-v3/inputs/SHA_ROUND4.pkl
+  metrics:
+    enc_weight: 0.001953125
+    estimated_reduction_metric_basis: instruction_count_estimate
+    estimated_reduction_rel: 0.2119945267954407
+    instruction_reduction_per_invocation_rel: 0.875
+    instruction_savings_per_invocation: 14
+    instructions_per_invocation: 2
+    measured_instruction_reduction_rel: 0.2041950378998746
+    measured_runtime_reduction_rel: 0.3585014723812717
+    runtime_metric_basis: cycles
+    score: 202.0876903783195
+    sequence_program_measurements:
+    - &id005
+      cpu_variant: full+cfu+debug
+      cycles: 4618944
+      instruction_reduction_rel: 0.2041950378998746
+      instructions: 3169267
+      measurement: benchmark call plus counter-read overhead
+      measurement_scope: program_candidate_set
+      operations:
+      - SHA_ROUND4
+      pipeline: false
+      runner: verilator
+      runtime_metric_basis: cycles
+      runtime_reduction_rel: 0.3585014723812717
+      validation: true
+      variant: round4
+    - *id001
+    - *id002
+    util_metric_basis: instruction_count_estimate
+    util_score: 0.3947025202701553
+  properties:
+    '#Branches': 0
+    '#Instrs': 16
+    '#Loads': 0
+    '#Mems': 0
+    '#Stores': 0
+    '#Terminators': 0
+    EncodingPolicy: cfu_sequence
+    InstrName: SHA_ROUND4
+    OperandDirs:
+    - OUT
+    - IN
+    - IN
+    - IN
+    - IN
+    OperandEncBits:
+    - 5
+    - 5
+    - 5
+    - 5
+    - 5
+    OperandNames:
+    - rd
+    - a
+    - b
+    - c
+    - d
+    OperandRegClasses:
+    - GPR
+    - GPR
+    - GPR
+    - GPR
+    - GPR
+    OperandTypes:
+    - REG
+    - REG
+    - REG
+    - REG
+    - REG
+sequence_program_measurements:
+- cpu_variant: full+cfu+debug
+  cycles: 7200241
+  instruction_reduction_rel: 0.0
+  instructions: 3982467
+  measurement: benchmark call plus counter-read overhead
+  measurement_scope: program_candidate_set
+  operations: []
+  pipeline: false
+  runner: verilator
+  runtime_metric_basis: cycles
+  runtime_reduction_rel: 0.0
+  validation: true
+  variant: baseline
+- *id003
+- *id004
+- *id005
+- *id001
+- *id002
+- cpu_variant: full+cfu+debug
+  cycles: 5218671
+  instruction_reduction_rel: 0.15481609766006854
+  instructions: 3365917
+  measurement: benchmark call plus counter-read overhead
+  measurement_scope: program_candidate_set
+  operations:
+  - SHA_HSIGMA2
+  pipeline: false
+  runner: verilator
+  runtime_metric_basis: cycles
+  runtime_reduction_rel: 0.2752088437039816
+  validation: true
+  variant: two_input_reference

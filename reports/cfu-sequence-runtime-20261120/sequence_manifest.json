@@ -1,0 +1,45 @@
+{
+  "opcode": 11,
+  "operations": {
+    "XIsaac.SHA_CH3": {
+      "execute_id": 1,
+      "inputs": [
+        "a",
+        "b",
+        "c"
+      ],
+      "output": "rd",
+      "prepare_id": 0,
+      "source_sha256": "61c28d5cb4d77ec3a0ca441dd3e5e0d695410b8ed6abdc357b691518b0ee03df",
+      "tree_sha256": "c0d79c4a6de3f772c146248daf60e8692c1eb554445c62d0f07d9e4cb863d01f"
+    },
+    "XIsaac.SHA_MAJ3": {
+      "execute_id": 3,
+      "inputs": [
+        "a",
+        "b",
+        "c"
+      ],
+      "output": "rd",
+      "prepare_id": 2,
+      "source_sha256": "8d4d789c4530493546b6ee26907ca6f30fcd03d41d42df8377da1b9ab4a11539",
+      "tree_sha256": "8317c4951861bd081ba3eee120b90aa5ce0b6e2b164d80f37a51adbeb5b01e34"
+    },
+    "XIsaac.SHA_ROUND4": {
+      "execute_id": 5,
+      "inputs": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "output": "rd",
+      "prepare_id": 4,
+      "source_sha256": "8ac88ca116ecc1a296f56b58dd0e8aaead74e7d2a763e0c230685d361fe445ad",
+      "tree_sha256": "62c83efc39337e003bd25f67ac89fa58c75549b8acda9d815bc66e773bad1da5"
+    }
+  },
+  "policy": "cfu_sequence",
+  "schema": 1,
+  "xlen": 32
+}

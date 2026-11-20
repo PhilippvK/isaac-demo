@@ -1,0 +1,447 @@
+{
+  "static_encoding_validation": "passed",
+  "disassembly": "/tmp/cfu-sequence-sha256-20261120-v3/majority3/firmware/firmware.dump",
+  "disassembly_sha256": "ee2c0fcd7d10d2da1a287349879686dbe3899b4de13143c8fca871ddccd1edab",
+  "manifest": "/tmp/cfu-sequence-sha256-20261120-v3/sequence_manifest.json",
+  "manifest_sha256": "9a4c64aa9dfd1d6ffd82d38b465100dbaba425bdb7a14af2df91ba463097cc90",
+  "static_custom_instruction_count": 48,
+  "instruction_counts": {
+    "XIsaac.SHA_MAJ3.prepare": 24,
+    "XIsaac.SHA_MAJ3.execute": 24
+  },
+  "sites": [
+    {
+      "address": "0x188",
+      "word": "0x01b0a00b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 1,
+      "rs2": 27
+    },
+    {
+      "address": "0x18c",
+      "word": "0x000d388b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 17,
+      "rs1": 26,
+      "rs2": 0
+    },
+    {
+      "address": "0x218",
+      "word": "0x001b200b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 22,
+      "rs2": 1
+    },
+    {
+      "address": "0x21c",
+      "word": "0x000db88b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 17,
+      "rs1": 27,
+      "rs2": 0
+    },
+    {
+      "address": "0x2a8",
+      "word": "0x016aa00b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 21,
+      "rs2": 22
+    },
+    {
+      "address": "0x2ac",
+      "word": "0x0000b88b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 17,
+      "rs1": 1,
+      "rs2": 0
+    },
+    {
+      "address": "0x338",
+      "word": "0x015ba00b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 23,
+      "rs2": 21
+    },
+    {
+      "address": "0x33c",
+      "word": "0x000b388b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 17,
+      "rs1": 22,
+      "rs2": 0
+    },
+    {
+      "address": "0x3c8",
+      "word": "0x017c200b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 24,
+      "rs2": 23
+    },
+    {
+      "address": "0x3cc",
+      "word": "0x000ab88b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 17,
+      "rs1": 21,
+      "rs2": 0
+    },
+    {
+      "address": "0x458",
+      "word": "0x018ca00b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 25,
+      "rs2": 24
+    },
+    {
+      "address": "0x45c",
+      "word": "0x000bb88b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 17,
+      "rs1": 23,
+      "rs2": 0
+    },
+    {
+      "address": "0x4e8",
+      "word": "0x019d200b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 26,
+      "rs2": 25
+    },
+    {
+      "address": "0x4ec",
+      "word": "0x000c388b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 17,
+      "rs1": 24,
+      "rs2": 0
+    },
+    {
+      "address": "0x578",
+      "word": "0x01ada00b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 27,
+      "rs2": 26
+    },
+    {
+      "address": "0x57c",
+      "word": "0x000cb88b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 17,
+      "rs1": 25,
+      "rs2": 0
+    },
+    {
+      "address": "0x6c8",
+      "word": "0x01b0a00b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 1,
+      "rs2": 27
+    },
+    {
+      "address": "0x6cc",
+      "word": "0x000d398b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 19,
+      "rs1": 26,
+      "rs2": 0
+    },
+    {
+      "address": "0x7ac",
+      "word": "0x001b200b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 22,
+      "rs2": 1
+    },
+    {
+      "address": "0x7b0",
+      "word": "0x000db98b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 19,
+      "rs1": 27,
+      "rs2": 0
+    },
+    {
+      "address": "0x898",
+      "word": "0x0169a00b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 19,
+      "rs2": 22
+    },
+    {
+      "address": "0x89c",
+      "word": "0x0000ba8b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 21,
+      "rs1": 1,
+      "rs2": 0
+    },
+    {
+      "address": "0x97c",
+      "word": "0x013ba00b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 23,
+      "rs2": 19
+    },
+    {
+      "address": "0x980",
+      "word": "0x000b390b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 18,
+      "rs1": 22,
+      "rs2": 0
+    },
+    {
+      "address": "0xa60",
+      "word": "0x017c200b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 24,
+      "rs2": 23
+    },
+    {
+      "address": "0xa64",
+      "word": "0x0009b90b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 18,
+      "rs1": 19,
+      "rs2": 0
+    },
+    {
+      "address": "0xb48",
+      "word": "0x018ca00b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 25,
+      "rs2": 24
+    },
+    {
+      "address": "0xb4c",
+      "word": "0x000bb90b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 18,
+      "rs1": 23,
+      "rs2": 0
+    },
+    {
+      "address": "0xc2c",
+      "word": "0x019d200b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 26,
+      "rs2": 25
+    },
+    {
+      "address": "0xc30",
+      "word": "0x000c390b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 18,
+      "rs1": 24,
+      "rs2": 0
+    },
+    {
+      "address": "0xd14",
+      "word": "0x01a9a00b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 19,
+      "rs2": 26
+    },
+    {
+      "address": "0xd18",
+      "word": "0x000cb90b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 18,
+      "rs1": 25,
+      "rs2": 0
+    },
+    {
+      "address": "0xdf8",
+      "word": "0x0130a00b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 1,
+      "rs2": 19
+    },
+    {
+      "address": "0xdfc",
+      "word": "0x000d390b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 18,
+      "rs1": 26,
+      "rs2": 0
+    },
+    {
+      "address": "0xedc",
+      "word": "0x001ca00b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 25,
+      "rs2": 1
+    },
+    {
+      "address": "0xee0",
+      "word": "0x0009b90b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 18,
+      "rs1": 19,
+      "rs2": 0
+    },
+    {
+      "address": "0xfc4",
+      "word": "0x019da00b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 27,
+      "rs2": 25
+    },
+    {
+      "address": "0xfc8",
+      "word": "0x0000b90b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 18,
+      "rs1": 1,
+      "rs2": 0
+    },
+    {
+      "address": "0x10ac",
+      "word": "0x01b9a00b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 19,
+      "rs2": 27
+    },
+    {
+      "address": "0x10b0",
+      "word": "0x000cb90b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 18,
+      "rs1": 25,
+      "rs2": 0
+    },
+    {
+      "address": "0x1190",
+      "word": "0x013c200b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 24,
+      "rs2": 19
+    },
+    {
+      "address": "0x1194",
+      "word": "0x000db90b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 18,
+      "rs1": 27,
+      "rs2": 0
+    },
+    {
+      "address": "0x127c",
+      "word": "0x018ca00b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 25,
+      "rs2": 24
+    },
+    {
+      "address": "0x1280",
+      "word": "0x0009b90b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 18,
+      "rs1": 19,
+      "rs2": 0
+    },
+    {
+      "address": "0x1364",
+      "word": "0x019d200b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 26,
+      "rs2": 25
+    },
+    {
+      "address": "0x1368",
+      "word": "0x000c390b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 18,
+      "rs1": 24,
+      "rs2": 0
+    },
+    {
+      "address": "0x1448",
+      "word": "0x01ada00b",
+      "instruction": "XIsaac.SHA_MAJ3.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 27,
+      "rs2": 26
+    },
+    {
+      "address": "0x144c",
+      "word": "0x000cb78b",
+      "instruction": "XIsaac.SHA_MAJ3.execute",
+      "function_id": 3,
+      "rd": 15,
+      "rs1": 25,
+      "rs2": 0
+    }
+  ],
+  "execution_validation": "not checked by this verifier"
+}

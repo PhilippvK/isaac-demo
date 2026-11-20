@@ -1,0 +1,8 @@
+{
+  "cycles": 7200241,
+  "instructions": 3982467,
+  "validation": true,
+  "cpu_variant": "full+cfu+debug",
+  "runner": "verilator",
+  "measurement": "benchmark call plus counter-read overhead"
+}

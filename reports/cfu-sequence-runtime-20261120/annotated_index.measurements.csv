@@ -1,0 +1,8 @@
+variant,operations,pipeline,cycles,instructions,validation,cpu_variant,runner,measurement,runtime_reduction_rel,instruction_reduction_rel,runtime_metric_basis,measurement_scope
+baseline,[],False,7200241,3982467,True,full+cfu+debug,verilator,benchmark call plus counter-read overhead,0.0,0.0,cycles,program_candidate_set
+choice3,['SHA_CH3'],False,7066283,3955867,True,full+cfu+debug,verilator,benchmark call plus counter-read overhead,0.018604655038629958,0.00667927694065007,cycles,program_candidate_set
+majority3,['SHA_MAJ3'],False,6894403,3892217,True,full+cfu+debug,verilator,benchmark call plus counter-read overhead,0.04247607823127031,0.022661832477205657,cycles,program_candidate_set
+round4,['SHA_ROUND4'],False,4618944,3169267,True,full+cfu+debug,verilator,benchmark call plus counter-read overhead,0.3585014723812717,0.2041950378998746,cycles,program_candidate_set
+combined,"['SHA_MAJ3', 'SHA_ROUND4']",False,4306997,3041017,True,full+cfu+debug,verilator,benchmark call plus counter-read overhead,0.4018259944354641,0.2363986945780091,cycles,program_candidate_set
+combined_pipeline,"['SHA_MAJ3', 'SHA_ROUND4']",True,4425736,3041017,True,full+cfu+debug,verilator,benchmark call plus counter-read overhead,0.38533501864729247,0.2363986945780091,cycles,program_candidate_set
+two_input_reference,['SHA_HSIGMA2'],False,5218671,3365917,True,full+cfu+debug,verilator,benchmark call plus counter-read overhead,0.2752088437039816,0.15481609766006854,cycles,program_candidate_set

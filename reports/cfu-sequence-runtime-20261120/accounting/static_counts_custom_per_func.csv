@@ -1,0 +1,2 @@
+func_name,sha_round4.prepare,sha_round4,sha_maj3.prepare,sha_maj3
+_nettle_sha256_compress,24,24,24,24

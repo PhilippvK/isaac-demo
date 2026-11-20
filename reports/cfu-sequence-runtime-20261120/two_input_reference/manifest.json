@@ -1,0 +1,1 @@
+{"schema": 1, "policy": "cfu", "opcode": 11, "xlen": 32, "instructions": {"XIsaac.SHA_HSIGMA2": {"function_id": 0, "code": 11, "mask": 4261441663, "operands": {"rd": "rd", "rs1": "a", "rs2": "b"}, "source_sha256": "1eea60b94a399999ebda17381dc06ca133bc8b9585cba59afac02d61bb744e8b"}}}

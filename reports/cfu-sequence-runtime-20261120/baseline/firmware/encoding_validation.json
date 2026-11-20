@@ -1,0 +1,11 @@
+{
+  "static_encoding_validation": "passed",
+  "disassembly": "/tmp/cfu-sequence-sha256-20261120-v3/baseline/firmware/firmware.dump",
+  "disassembly_sha256": "ba8ac9967d3422f50ffe7ab0faabd783535f21b34ec68809f508495d6ae990a6",
+  "manifest": "/tmp/cfu-sequence-sha256-20261120-v3/sequence_manifest.json",
+  "manifest_sha256": "9a4c64aa9dfd1d6ffd82d38b465100dbaba425bdb7a14af2df91ba463097cc90",
+  "static_custom_instruction_count": 0,
+  "instruction_counts": {},
+  "sites": [],
+  "execution_validation": "not checked by this verifier"
+}

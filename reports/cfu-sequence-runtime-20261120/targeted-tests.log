@@ -1,0 +1,24 @@
+..............                                                           [100%]
+=============================== warnings summary ===============================
+venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+  /var/tmp/ga87puy/isaac-demo-new/venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+  /var/tmp/ga87puy/isaac-demo-new/venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+venv/lib/python3.10/site-packages/matplotlib/_mathtext.py:30
+  /var/tmp/ga87puy/isaac-demo-new/venv/lib/python3.10/site-packages/matplotlib/_mathtext.py:30: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+14 passed, 11 warnings in 3.17s

@@ -1,0 +1,33 @@
+candidates:
+- artifacts:
+    cdsl: /tmp/cfu-sequence-sha256-20261120-v3/two_input_reference/SHA_HSIGMA2.core_desc
+    tree: /tmp/cfu-sequence-sha256-20261120-v3/two_input_reference/tree.pkl
+  properties:
+    '#Branches': 0
+    '#Instrs': 12
+    '#Loads': 0
+    '#Mems': 0
+    '#Stores': 0
+    '#Terminators': 0
+    EncodingPolicy: cfu
+    InstrName: SHA_HSIGMA2
+    OperandDirs:
+    - OUT
+    - IN
+    - IN
+    OperandEncBits:
+    - 5
+    - 5
+    - 5
+    OperandNames:
+    - rd
+    - a
+    - b
+    OperandRegClasses:
+    - GPR
+    - GPR
+    - GPR
+    OperandTypes:
+    - REG
+    - REG
+    - REG

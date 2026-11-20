@@ -1,0 +1,250 @@
+
+-- Running command `read_verilog -sv /tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv; hierarchy -check -top Cfu; proc; opt; check -assert; stat' --
+
+1. Executing Verilog-2005 frontend: /tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv
+Parsing SystemVerilog input from `/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv' to AST representation.
+Generating RTLIL representation for module `\Cfu'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \Cfu
+
+2.2. Analyzing design hierarchy..
+Top module:  \Cfu
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 7 switch rules as full_case in process $proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:68$9 in module Cfu.
+Marked 1 switch rules as full_case in process $proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:58$2 in module Cfu.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 4 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:0$52'.
+Creating decoders for process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:68$9'.
+     1/10: $0\remaining[0:0]
+     2/10: $0\protocol_error[0:0]
+     3/10: $0\busy[0:0]
+     4/10: $0\prepared_valid[0:0]
+     5/10: $0\active_function[9:0]
+     6/10: $0\prepared_tag[9:0]
+     7/10: $0\prepared_inputs_1[31:0]
+     8/10: $0\prepared_inputs_0[31:0]
+     9/10: $0\rsp_payload_outputs_0[31:0]
+    10/10: $0\rsp_valid[0:0]
+Creating decoders for process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:58$2'.
+     1/1: $1\selected_result[31:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\Cfu.\results[0]' from process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:0$52'.
+No latch inferred for signal `\Cfu.\results[1]' from process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:0$52'.
+No latch inferred for signal `\Cfu.\results[2]' from process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:0$52'.
+No latch inferred for signal `\Cfu.\selected_result' from process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:58$2'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\Cfu.\rsp_valid' using process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:68$9'.
+  created $dff cell `$procdff$204' with positive edge clock.
+Creating register for signal `\Cfu.\rsp_payload_outputs_0' using process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:68$9'.
+  created $dff cell `$procdff$205' with positive edge clock.
+Creating register for signal `\Cfu.\prepared_inputs_0' using process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:68$9'.
+  created $dff cell `$procdff$206' with positive edge clock.
+Creating register for signal `\Cfu.\prepared_inputs_1' using process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:68$9'.
+  created $dff cell `$procdff$207' with positive edge clock.
+Creating register for signal `\Cfu.\prepared_tag' using process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:68$9'.
+  created $dff cell `$procdff$208' with positive edge clock.
+Creating register for signal `\Cfu.\active_function' using process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:68$9'.
+  created $dff cell `$procdff$209' with positive edge clock.
+Creating register for signal `\Cfu.\prepared_valid' using process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:68$9'.
+  created $dff cell `$procdff$210' with positive edge clock.
+Creating register for signal `\Cfu.\busy' using process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:68$9'.
+  created $dff cell `$procdff$211' with positive edge clock.
+Creating register for signal `\Cfu.\protocol_error' using process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:68$9'.
+  created $dff cell `$procdff$212' with positive edge clock.
+Creating register for signal `\Cfu.\remaining' using process `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:68$9'.
+  created $dff cell `$procdff$213' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:0$52'.
+Found and cleaned up 9 empty switches in `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:68$9'.
+Removing empty process `Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:68$9'.
+Found and cleaned up 1 empty switch in `\Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:58$2'.
+Removing empty process `Cfu.$proc$/tmp/cfu-sequence-sha256-20261120-v3/rtl/cfu.sv:58$2'.
+Cleaned up 10 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Cfu.
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Cfu.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Cfu'.
+Removed a total of 17 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Cfu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$87: \busy -> 1'0
+      Replacing known input bits on port A of cell $procmux$85: \busy -> 1'1
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Cfu.
+    New ctrl vector for $pmux cell $procmux$139: $auto$opt_reduce.cc:134:opt_pmux$215
+    New ctrl vector for $pmux cell $procmux$127: $auto$opt_reduce.cc:134:opt_pmux$217
+    New ctrl vector for $pmux cell $procmux$97: { $auto$opt_reduce.cc:134:opt_pmux$221 $auto$opt_reduce.cc:134:opt_pmux$219 }
+  Optimizing cells in module \Cfu.
+Performed a total of 3 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Cfu'.
+Removed a total of 2 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$213 ($dff) from module Cfu (D = $procmux$59_Y, Q = \remaining, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$222 ($sdff) from module Cfu (D = $procmux$54_Y, Q = \remaining).
+Adding SRST signal on $procdff$212 ($dff) from module Cfu (D = $procmux$79_Y, Q = \protocol_error, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$228 ($sdff) from module Cfu (D = $procmux$69_Y, Q = \protocol_error).
+Adding SRST signal on $procdff$211 ($dff) from module Cfu (D = $procmux$90_Y, Q = \busy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$240 ($sdff) from module Cfu (D = $procmux$87_Y, Q = \busy).
+Adding SRST signal on $procdff$210 ($dff) from module Cfu (D = $procmux$104_Y, Q = \prepared_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$242 ($sdff) from module Cfu (D = $procmux$97_Y, Q = \prepared_valid).
+Adding EN signal on $procdff$209 ($dff) from module Cfu (D = 10'0000000000, Q = \active_function).
+Adding SRST signal on $procdff$208 ($dff) from module Cfu (D = $procmux$119_Y, Q = \prepared_tag, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$249 ($sdff) from module Cfu (D = $procmux$115_Y, Q = \prepared_tag).
+Adding SRST signal on $procdff$207 ($dff) from module Cfu (D = $procmux$131_Y, Q = \prepared_inputs_1, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$255 ($sdff) from module Cfu (D = \cmd_payload_inputs_1, Q = \prepared_inputs_1).
+Adding SRST signal on $procdff$206 ($dff) from module Cfu (D = $procmux$143_Y, Q = \prepared_inputs_0, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$259 ($sdff) from module Cfu (D = \cmd_payload_inputs_0, Q = \prepared_inputs_0).
+Adding SRST signal on $procdff$205 ($dff) from module Cfu (D = $procmux$168_Y, Q = \rsp_payload_outputs_0, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$263 ($sdff) from module Cfu (D = $procmux$168_Y, Q = \rsp_payload_outputs_0).
+Adding SRST signal on $procdff$204 ($dff) from module Cfu (D = $procmux$194_Y, Q = \rsp_valid, rval = 1'0).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$248 ($dffe) from module Cfu.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$248 ($dffe) from module Cfu.
+Setting constant 0-bit at position 2 on $auto$ff.cc:266:slice$248 ($dffe) from module Cfu.
+Setting constant 0-bit at position 3 on $auto$ff.cc:266:slice$248 ($dffe) from module Cfu.
+Setting constant 0-bit at position 4 on $auto$ff.cc:266:slice$248 ($dffe) from module Cfu.
+Setting constant 0-bit at position 5 on $auto$ff.cc:266:slice$248 ($dffe) from module Cfu.
+Setting constant 0-bit at position 6 on $auto$ff.cc:266:slice$248 ($dffe) from module Cfu.
+Setting constant 0-bit at position 7 on $auto$ff.cc:266:slice$248 ($dffe) from module Cfu.
+Setting constant 0-bit at position 8 on $auto$ff.cc:266:slice$248 ($dffe) from module Cfu.
+Setting constant 0-bit at position 9 on $auto$ff.cc:266:slice$248 ($dffe) from module Cfu.
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Cfu..
+Removed 30 unused cells and 131 unused wires.
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Cfu.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Cfu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Cfu.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Cfu'.
+Removed a total of 1 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Cfu..
+Removed 0 unused cells and 1 unused wires.
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Cfu.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Cfu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Cfu.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Cfu'.
+Removed a total of 0 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Cfu..
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Cfu.
+
+4.23. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module Cfu...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== Cfu ===
+
+   Number of wires:                103
+   Number of wire bits:           1543
+   Number of public wires:          51
+   Number of public wire bits:    1265
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 80
+     $add                            2
+     $and                            4
+     $eq                             8
+     $logic_and                      4
+     $logic_not                      5
+     $logic_or                       4
+     $mux                           14
+     $ne                             4
+     $not                            1
+     $or                             3
+     $pmux                           4
+     $reduce_and                     5
+     $reduce_bool                    3
+     $reduce_or                      2
+     $sdff                           1
+     $sdffe                          7
+     $sub                            1
+     $xor                            8
+

@@ -1,0 +1,2 @@
+Verified 24 static CFU instructions
+{"variant": "two_input_reference", "operations": ["SHA_HSIGMA2"], "pipeline": false, "cycles": 5218671, "instructions": 3365917, "validation": true, "cpu_variant": "full+cfu+debug", "runner": "verilator", "measurement": "benchmark call plus counter-read overhead", "runtime_reduction_rel": 0.2752088437039816, "instruction_reduction_rel": 0.15481609766006854}

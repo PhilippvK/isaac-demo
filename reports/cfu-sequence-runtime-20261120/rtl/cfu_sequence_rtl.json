@@ -1,0 +1,71 @@
+{
+  "operations": {
+    "XIsaac.SHA_CH3": {
+      "inputs": [
+        "a",
+        "b",
+        "c"
+      ],
+      "output": "rd",
+      "source_sha256": "61c28d5cb4d77ec3a0ca441dd3e5e0d695410b8ed6abdc357b691518b0ee03df",
+      "tree_sha256": "c0d79c4a6de3f772c146248daf60e8692c1eb554445c62d0f07d9e4cb863d01f",
+      "prepare_id": 0,
+      "execute_id": 1,
+      "prepare_code": 11,
+      "execute_code": 4107,
+      "instructions_per_invocation": 2,
+      "prepare_latency_cycles": 1,
+      "execute_latency_cycles": 1,
+      "execute_unused_rs2_zero": true
+    },
+    "XIsaac.SHA_MAJ3": {
+      "inputs": [
+        "a",
+        "b",
+        "c"
+      ],
+      "output": "rd",
+      "source_sha256": "8d4d789c4530493546b6ee26907ca6f30fcd03d41d42df8377da1b9ab4a11539",
+      "tree_sha256": "8317c4951861bd081ba3eee120b90aa5ce0b6e2b164d80f37a51adbeb5b01e34",
+      "prepare_id": 2,
+      "execute_id": 3,
+      "prepare_code": 8203,
+      "execute_code": 12299,
+      "instructions_per_invocation": 2,
+      "prepare_latency_cycles": 1,
+      "execute_latency_cycles": 1,
+      "execute_unused_rs2_zero": true
+    },
+    "XIsaac.SHA_ROUND4": {
+      "inputs": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "output": "rd",
+      "source_sha256": "8ac88ca116ecc1a296f56b58dd0e8aaead74e7d2a763e0c230685d361fe445ad",
+      "tree_sha256": "62c83efc39337e003bd25f67ac89fa58c75549b8acda9d815bc66e773bad1da5",
+      "prepare_id": 4,
+      "execute_id": 5,
+      "prepare_code": 16395,
+      "execute_code": 20491,
+      "instructions_per_invocation": 2,
+      "prepare_latency_cycles": 1,
+      "execute_latency_cycles": 1,
+      "execute_unused_rs2_zero": false
+    }
+  },
+  "protocol": "prepare_execute_v1",
+  "prepared_slots": 1,
+  "response_capacity": 1,
+  "error_result": 3134246656,
+  "invalid_execute_consumes_preparation": true,
+  "invalid_execute_latency_cycles": 1,
+  "unknown_function_latency_cycles": 1,
+  "unknown_function_result": 0,
+  "pipeline": null,
+  "single_context_required": true,
+  "rtl_sha256": "17352b0752c36b998a9eecad2ec1633782febb99bd4c138ec424d2c8efdefae7",
+  "verification": "not yet verified"
+}
