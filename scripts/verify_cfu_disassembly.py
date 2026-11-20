@@ -16,8 +16,23 @@ from isaac_toolkit.generate.iss.cfu import CFUEncoder
 
 
 def verify(dump, manifest, expect_custom=True):
-    ledger = CFUEncoder(manifest, allow_new=False).data["instructions"]
-    by_id = {entry["function_id"]: (name, entry) for name, entry in ledger.items()}
+    policy = json.loads(manifest.read_text()).get("policy")
+    if policy == "cfu_sequence":
+        from isaac_toolkit.generate.hardware.cfu_sequence import allocate, encoding
+        ledger = allocate({}, manifest, allow_new=False)["operations"]
+        by_id = {}
+        for name, entry in ledger.items():
+            for phase in ("prepare", "execute"):
+                function_id = entry[phase + "_id"]
+                mask = 0xFE00707F
+                if phase == "prepare":
+                    mask |= 0x00000F80  # Preparation must discard its result in x0.
+                elif len(entry["inputs"]) == 3:
+                    mask |= 0x01F00000  # Unused fourth operand is encoded as x0.
+                by_id[function_id] = (name + "." + phase, {"code": encoding(function_id), "mask": mask})
+    else:
+        ledger = CFUEncoder(manifest, allow_new=False).data["instructions"]
+        by_id = {entry["function_id"]: (name, entry) for name, entry in ledger.items()}
     counts = Counter()
     sites = []
     text = dump.read_text()

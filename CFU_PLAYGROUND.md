@@ -304,3 +304,88 @@ Run the generated-RTL protocol and arithmetic regressions with Icarus Verilog:
 source scripts/env.sh
 python -m pytest isaac-toolkit/tests/unit-tests/backend/test_cfu_pipeline.py -q
 ```
+
+## Experimental three/four-input instruction sequences
+
+The separate `isaac_toolkit.generate.hardware.cfu_sequence` target emits pure
+three/four-input operations using an explicit two-instruction protocol:
+
+| Phase | rs1 | rs2 | rd | Effect |
+|---|---|---|---|---|
+| Prepare F | input 0 | input 1 | x0 | Store operands and tag; acknowledge zero |
+| Execute F, three inputs | input 2 | x0 | result | Compute F and consume preparation |
+| Execute F, four inputs | input 2 | input 3 | result | Compute F and consume preparation |
+
+Each operation has distinct prepare/execute function IDs. One shared preparation
+slot means a subsequent preparation replaces both stored operands and the tag.
+Any recognized execute consumes that slot, including mismatched-tag execution.
+A missing/mismatched preparation returns `0xBAD0CF00` immediately and sets the
+internal sticky `protocol_error` diagnostic (visible in RTL simulation, cleared
+by reset). This is not an architectural exception or a unique error channel:
+a legitimate result can have the same bit pattern. Unknown function IDs return
+zero and preserve preparation. Reset discards preparation and pending execution.
+
+Prepare has one-cycle response latency. Successful execute uses the optional
+weighted pipeline and its reported latency, with all selected operations padded
+to the same number of stages. Invalid execute acknowledges an error in one cycle.
+Commands stall during computation or blocked responses. Both prepare and execute
+produce one response; writing the prepare result to x0 does not remove that
+handshake. Internal pipeline registers retain each accepted operation's operands.
+
+**Single context only:** interrupt handlers and other execution contexts must not
+use this CFU. Compiler adjacency cannot prevent interrupt-time corruption of the
+preparation slot. The generated combined C wrapper emits both instructions in
+one volatile inline-assembly block with a memory clobber. It does not disable
+interrupts or implement CFU state save/restore. Separate `_prepare` and `_execute`
+wrappers are also available for explicit protocol use; callers own sequencing.
+
+This target expects a standard candidate index whose `EncodingPolicy` is
+`cfu_sequence`, with three/four GPR IN operands and one GPR OUT operand. The
+original operand order defines input 0 through input 3. Its pure typed trees use
+the existing arithmetic/logic/shift lowering; loads, stores, branches, tied
+operands, immediates and other unsupported operations remain rejected. Semantic
+CoreDSL can describe all inputs, but is not encoded as one physical instruction.
+
+```bash
+source scripts/env.sh
+python -m isaac_toolkit.generate.hardware.cfu_sequence \
+  --index /path/to/sequence-index.yml \
+  --manifest /path/to/sequence-manifest.json \
+  --output /path/to/generated-sequence-cfu --allocate
+```
+
+Add `--pipeline-config` to enable weighted placement. `--allocate` permits new
+IDs; omit it to require reuse of an existing allocation. Each operation consumes
+two of the 1024 function IDs. The separate manifest binds operand order, semantic
+source and tree hashes, and never reinterprets an ordinary CFU ledger. Filtered
+sets retain their IDs. Output includes `cfu.sv`, `cfu_sequences.h`, a manifest
+snapshot and `cfu_sequence_rtl.json`. The disassembly verifier understands both
+manifest policies and checks preparation's rd=x0 and three-input execute's rs2=x0.
+The RTL ignores those unused fields; generated software emits their canonical
+zero encoding.
+
+This is the step-3 hardware/protocol implementation. The ordinary discovery/query,
+ETISS encoding and `demo_cfu` compiler path still target up to two inputs.
+Automatic Seal5 matching, pseudo-instruction expansion, state dependencies in
+compiler scheduling, and sequence-aware selection costs remain subsequent work.
+It is not yet a transparent three/four-input extension of the automatic flow.
+
+To build fresh firmware and evaluate the full pinned VexRiscv SoC in one-, two-,
+and three-stage execute modes:
+
+```bash
+source scripts/env.sh
+python scripts/cfu_sequence_evaluate.py \
+  --root /path/to/pinned/CFU-Playground --output /tmp/new-cfu-sequence-evaluation
+```
+
+This uses two explicit fused-DAG examples and inline-assembly wrappers, not Seal5
+selection patterns. Each mode must pass 390 firmware checks. RTL regressions also
+cover reset cancellation, backpressure, operand changes after acceptance, unknown
+functions and sticky diagnostics. Run them with:
+
+```bash
+source reports/f4pga-integration-20261112/runtime-env.sh  # pinned Yosys, if installed here
+source scripts/env.sh
+python -m pytest isaac-toolkit/tests/unit-tests/backend/test_cfu_sequence.py -q
+```
