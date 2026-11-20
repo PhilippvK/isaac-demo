@@ -1,0 +1,10 @@
+import "RVI.core_desc"
+InstructionSet XIsaac extends RV32I { instructions { ADD_XOR3 {
+operands: { unsigned<5> rd [[is_reg]] [[reg_class="GPR"]] [[reg_type="s32"]] [[out]];
+unsigned<5> a [[is_reg]] [[reg_class="GPR"]] [[reg_type="s32"]] [[in]];
+unsigned<5> b [[is_reg]] [[reg_class="GPR"]] [[reg_type="s32"]] [[in]];
+unsigned<5> c [[is_reg]] [[reg_class="GPR"]] [[reg_type="s32"]] [[in]]; }
+encoding: auto;
+assembly: { "add_xor3", "{name(rd)}, {name(a)}, {name(b)}, {name(c)}" };
+behavior: { if (rd != 0) X[rd] = (X[a] + X[b]) ^ X[c]; }
+} } }

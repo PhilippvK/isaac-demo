@@ -1,0 +1,96 @@
+{
+  "operations": {
+    "XIsaac.ADD_XOR3": {
+      "execute_id": 1,
+      "inputs": [
+        "a",
+        "b",
+        "c"
+      ],
+      "output": "rd",
+      "prepare_id": 0,
+      "source_sha256": "c41b56c249885d7a371a1834f2f79c3406bf65d1ff4b043d828eded8b38deae3",
+      "tree_sha256": "6a1e9fe75f398a0717e2da241a1ada876c8385cb17c78ff58e1e7c045a26e373",
+      "prepare_code": 11,
+      "execute_code": 4107,
+      "prepare_latency_cycles": 1,
+      "execute_latency_cycles": 3,
+      "execute_unused_rs2_zero": true,
+      "pipeline_operations": [
+        {
+          "operation": "ADD",
+          "node_id": -1,
+          "stage": 0,
+          "weight": 1,
+          "arrival_weight": 1
+        },
+        {
+          "operation": "XOR",
+          "node_id": -1,
+          "stage": 1,
+          "weight": 1,
+          "arrival_weight": 1
+        }
+      ],
+      "pipeline_register_bits": 96
+    },
+    "XIsaac.XOR_ADD_MUL4": {
+      "execute_id": 3,
+      "inputs": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "output": "rd",
+      "prepare_id": 2,
+      "source_sha256": "f3d24f221535df34d5bca4cbe7a6f0d645e3a9bb184c10cf6063f2458eb81d15",
+      "tree_sha256": "dd6502bb910bb16efce8914e2309398d435efe37cc66f575d0d64e46ce6c3470",
+      "prepare_code": 8203,
+      "execute_code": 12299,
+      "prepare_latency_cycles": 1,
+      "execute_latency_cycles": 3,
+      "execute_unused_rs2_zero": false,
+      "pipeline_operations": [
+        {
+          "operation": "XOR",
+          "node_id": -1,
+          "stage": 0,
+          "weight": 1,
+          "arrival_weight": 1
+        },
+        {
+          "operation": "ADD",
+          "node_id": -1,
+          "stage": 1,
+          "weight": 1,
+          "arrival_weight": 1
+        },
+        {
+          "operation": "MUL",
+          "node_id": -1,
+          "stage": 2,
+          "weight": 1,
+          "arrival_weight": 1
+        }
+      ],
+      "pipeline_register_bits": 160
+    }
+  },
+  "protocol": "prepare_execute_v1",
+  "prepared_slots": 1,
+  "response_capacity": 1,
+  "error_result": 3134246656,
+  "invalid_execute_consumes_preparation": true,
+  "invalid_execute_latency_cycles": 1,
+  "unknown_function_latency_cycles": 1,
+  "unknown_function_result": 0,
+  "pipeline": {
+    "default_weight": 1,
+    "weights": {},
+    "stage_budget": 1
+  },
+  "single_context_required": true,
+  "rtl_sha256": "651ef27b265e2a8ac5df6ff151750673f5959b6b0c2ff52e494320a76f6eda64",
+  "verification": "not yet verified"
+}

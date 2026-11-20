@@ -1,0 +1,17 @@
+{
+  "toolkit_commit": "d097c62e7fc4f54663a739de715683d882f387e6",
+  "versions": {
+    "verilator": "Verilator 4.038 2020-07-11 rev v4.036-114-g0cd4a57ad",
+    "install/llvm/bin/clang": "clang version 19.1.7 (git@github.com:PhilippvK/llvm-project.git 5bd6ab74cd1dc8d09e54ca6000361d020d138aeb)",
+    "install/gnu_cfu/bin/riscv32-unknown-elf-gcc": "riscv32-unknown-elf-gcc (g1b306039a) 15.1.0"
+  },
+  "source_sha256": {
+    "scripts/cfu_sequence_evaluate.py": "e8c6a86c3af7bf44941c0f0ff514e58f6446da53b6b86542535dcaedd93f7aa6",
+    "scripts/verify_cfu_disassembly.py": "2728369262003aa82542cf00814daba7a2083db98f02817b8b594398ba9e7f4c",
+    "scripts/cfu_playground_sim.py": "4fd369bc71c13e53dade659250f13cb52f34033888a3a73a335c068026a5f1e0",
+    "scripts/cfu_build_embench.py": "5b6f4d5cb70d0daa0620635772df760f4621080fe1ca82e75dd8b14c86727660",
+    "isaac-toolkit/isaac_toolkit/generate/hardware/cfu_sequence.py": "5fb70a47a015b52301dcebe8df92d8e2f20e13e3b43abd0375e3e46ab6f4eb3e",
+    "isaac-toolkit/isaac_toolkit/generate/hardware/cfu.py": "4cfdc82752b2d3adb88714ba5710629d15811bd741f0d620da9208ae30274a40"
+  },
+  "parent_implementation_commit": "86b3b8ba2390eb194dbad01ef16bfdc2a021c109"
+}

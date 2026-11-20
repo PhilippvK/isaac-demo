@@ -1,0 +1,1087 @@
+INFO:SoC:[1m        __   _ __      _  __  [0m
+INFO:SoC:[1m       / /  (_) /____ | |/_/  [0m
+INFO:SoC:[1m      / /__/ / __/ -_)>  <    [0m
+INFO:SoC:[1m     /____/_/\__/\__/_/|_|  [0m
+INFO:SoC:[1m  Build your hardware, easily![0m
+INFO:SoC:[1m--------------------------------------------------------------------------------[0m
+INFO:SoC:[1mCreating SoC... (2026-11-20 15:11:54)[0m
+INFO:SoC:[1m--------------------------------------------------------------------------------[0m
+INFO:SoC:FPGA device : SIM.
+INFO:SoC:System clock: 1.000MHz.
+INFO:SoCBusHandler:Creating Bus Handler...
+INFO:SoCBusHandler:[1m32[0m-bit [1mwishbone[0m Bus, [1m4.0[0mGiB Address Space.
+INFO:SoCBusHandler:Adding [36mreserved[0m Bus Regions...
+INFO:SoCBusHandler:Bus Handler [32mcreated[0m.
+INFO:SoCCSRHandler:Creating CSR Handler...
+INFO:SoCCSRHandler:[1m32[0m-bit CSR Bus, [1m32[0m-bit Aligned, [1m16.0[0mKiB Address Space, [1m2048[0mB Paging, [1mbig[0m Ordering (Up to [1m32[0m Locations).
+INFO:SoCCSRHandler:Adding [36mreserved[0m CSRs...
+INFO:SoCCSRHandler:CSR Handler [32mcreated[0m.
+INFO:SoCIRQHandler:Creating IRQ Handler...
+INFO:SoCIRQHandler:IRQ Handler (up to [1m32[0m Locations).
+INFO:SoCIRQHandler:Adding [36mreserved[0m IRQs...
+INFO:SoCIRQHandler:IRQ Handler [32mcreated[0m.
+INFO:SoC:[1m--------------------------------------------------------------------------------[0m
+INFO:SoC:[1mInitial SoC:[0m
+INFO:SoC:[1m--------------------------------------------------------------------------------[0m
+INFO:SoC:[1m32[0m-bit [1mwishbone[0m Bus, [1m4.0[0mGiB Address Space.
+INFO:SoC:[1m32[0m-bit CSR Bus, [1m32[0m-bit Aligned, [1m16.0[0mKiB Address Space, [1m2048[0mB Paging, [1mbig[0m Ordering (Up to [1m32[0m Locations).
+INFO:SoC:IRQ Handler (up to [1m32[0m Locations).
+INFO:SoC:[1m--------------------------------------------------------------------------------[0m
+INFO:SoC:Controller [4mctrl[0m [32madded[0m.
+INFO:SoC:CPU [4mvexriscv[0m [32madded[0m.
+INFO:SoC:CPU [4mvexriscv[0m [36madding[0m IO Region [1m0[0m at [1m0x80000000[0m (Size: [1m0x80000000[0m).
+INFO:SoCBusHandler:[4mio0[0m Region [32madded[0m at Origin: [1m0x80000000[0m, Size: [1m0x80000000[0m, Mode: [1mRW[0m, Cached: [1mFalse[0m Linker: [1mFalse[0m.
+INFO:SoC:CPU [4mvexriscv[0m [36moverriding[0m [1msram[0m mapping from [1m0x01000000[0m to [1m0x10000000[0m.
+INFO:SoC:CPU [4mvexriscv[0m [36msetting[0m reset address to [1m0x00000000[0m.
+INFO:SoC:CPU [4mvexriscv[0m [36madding[0m Bus Master(s).
+INFO:SoCBusHandler:[4mcpu_bus0[0m [32madded[0m as Bus Master.
+INFO:SoCBusHandler:[4mcpu_bus1[0m [32madded[0m as Bus Master.
+INFO:SoC:CPU [4mvexriscv[0m [36madding[0m Interrupt(s).
+INFO:SoC:CPU [4mvexriscv[0m [36madding[0m SoC components.
+INFO:SoCBusHandler:[4mvexriscv_debug[0m Region [32madded[0m at Origin: [1m0xf00f0000[0m, Size: [1m0x00000100[0m, Mode: [1mRW[0m, Cached: [1mFalse[0m Linker: [1mFalse[0m.
+INFO:SoCBusHandler:[4mvexriscv_debug[0m [32madded[0m as Bus Slave.
+INFO:SoCRegion:Region size [36mrounded[0m internally from [1m0x000005ec[0m to [1m0x00000800[0m.
+INFO:SoCBusHandler:[4mrom[0m Region [32madded[0m at Origin: [1m0x00000000[0m, Size: [1m0x000005ec[0m, Mode: [1mR[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m.
+INFO:SoCBusHandler:[4mrom[0m [32madded[0m as Bus Slave.
+INFO:SoC:RAM [1mrom[0m [32madded[0m Origin: [1m0x00000000[0m, Size: [1m0x000005ec[0m, Mode: [1mR[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m.
+INFO:SoCBusHandler:[4msram[0m Region [32madded[0m at Origin: [1m0x10000000[0m, Size: [1m0x00002000[0m, Mode: [1mRW[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m.
+INFO:SoCBusHandler:[4msram[0m [32madded[0m as Bus Slave.
+INFO:SoC:RAM [1msram[0m [32madded[0m Origin: [1m0x10000000[0m, Size: [1m0x00002000[0m, Mode: [1mRW[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m.
+INFO:SoCBusHandler:[4mmain_ram[0m Region [32madded[0m at Origin: [1m0x40000000[0m, Size: [1m0x02000000[0m, Mode: [1mRW[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m.
+INFO:SoCBusHandler:[4mmain_ram[0m [32madded[0m as Bus Slave.
+INFO:SoC:RAM [1mmain_ram[0m [32madded[0m Origin: [1m0x40000000[0m, Size: [1m0x02000000[0m, Mode: [1mRW[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m.
+INFO:SoCIRQHandler:[4muart[0m IRQ [36mallocated[0m at Location [1m0[0m.
+INFO:SoCIRQHandler:[4mtimer0[0m IRQ [36mallocated[0m at Location [1m1[0m.
+INFO:SoCCSRHandler:[4msim_trace[0m CSR [36mallocated[0m at Location [1m0[0m.
+INFO:SoCCSRHandler:[4msim_marker[0m CSR [36mallocated[0m at Location [1m1[0m.
+INFO:SoCCSRHandler:[4msim_finish[0m CSR [36mallocated[0m at Location [1m2[0m.
+INFO:SoCRegion:Region size [36mrounded[0m internally from [1m0x00000000[0m to [1m0x00000001[0m.
+INFO:SoCBusHandler:[4marena[0m Region [32madded[0m at Origin: [1m0x60000000[0m, Size: [1m0x00000000[0m, Mode: [1mRW[0m, Cached: [1mTrue[0m Linker: [1mTrue[0m.
+INFO:SoC:CSR Bridge [4mcsr[0m [32madded[0m.
+INFO:SoCBusHandler:[4mcsr[0m Region [32madded[0m at Origin: [1m0xf0000000[0m, Size: [1m0x00010000[0m, Mode: [1mRW[0m, Cached: [1mFalse[0m Linker: [1mFalse[0m.
+INFO:SoCBusHandler:[4mcsr[0m [32madded[0m as Bus Slave.
+INFO:SoCCSRHandler:[4mcsr[0m [32madded[0m as CSR Master.
+INFO:SoCBusHandler:Interconnect: [1mInterconnectShared[0m ([1m2[0m <-> [1m5[0m).
+INFO:SoCCSRHandler:[4mctrl[0m CSR [36mallocated[0m at Location [1m3[0m.
+INFO:SoCCSRHandler:[4midentifier_mem[0m CSR [36mallocated[0m at Location [1m4[0m.
+INFO:SoCCSRHandler:[4mtimer0[0m CSR [36mallocated[0m at Location [1m5[0m.
+INFO:SoCCSRHandler:[4muart[0m CSR [36mallocated[0m at Location [1m6[0m.
+INFO:SoC:[1m--------------------------------------------------------------------------------[0m
+INFO:SoC:[1mFinalized SoC:[0m
+INFO:SoC:[1m--------------------------------------------------------------------------------[0m
+INFO:SoC:[1m32[0m-bit [1mwishbone[0m Bus, [1m4.0[0mGiB Address Space.
+IO Regions: (1)
+[4mio0[0m                 : Origin: [1m0x80000000[0m, Size: [1m0x80000000[0m, Mode: [1mRW[0m, Cached: [1mFalse[0m Linker: [1mFalse[0m
+Bus Regions: (6)
+[4mrom[0m                 : Origin: [1m0x00000000[0m, Size: [1m0x000005ec[0m, Mode: [1mR[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m
+[4msram[0m                : Origin: [1m0x10000000[0m, Size: [1m0x00002000[0m, Mode: [1mRW[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m
+[4mmain_ram[0m            : Origin: [1m0x40000000[0m, Size: [1m0x02000000[0m, Mode: [1mRW[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m
+[4marena[0m               : Origin: [1m0x60000000[0m, Size: [1m0x00000000[0m, Mode: [1mRW[0m, Cached: [1mTrue[0m Linker: [1mTrue[0m
+[4mcsr[0m                 : Origin: [1m0xf0000000[0m, Size: [1m0x00010000[0m, Mode: [1mRW[0m, Cached: [1mFalse[0m Linker: [1mFalse[0m
+[4mvexriscv_debug[0m      : Origin: [1m0xf00f0000[0m, Size: [1m0x00000100[0m, Mode: [1mRW[0m, Cached: [1mFalse[0m Linker: [1mFalse[0m
+Bus Masters: (2)
+- [4mcpu_bus0[0m
+- [4mcpu_bus1[0m
+Bus Slaves: (5)
+- [4mvexriscv_debug[0m
+- [4mrom[0m
+- [4msram[0m
+- [4mmain_ram[0m
+- [4mcsr[0m
+INFO:SoC:[1m32[0m-bit CSR Bus, [1m32[0m-bit Aligned, [1m16.0[0mKiB Address Space, [1m2048[0mB Paging, [1mbig[0m Ordering (Up to [1m32[0m Locations).
+CSR Locations: (7)
+- [4msim_trace[0m      : [1m0[0m
+- [4msim_marker[0m     : [1m1[0m
+- [4msim_finish[0m     : [1m2[0m
+- [4mctrl[0m           : [1m3[0m
+- [4midentifier_mem[0m : [1m4[0m
+- [4mtimer0[0m         : [1m5[0m
+- [4muart[0m           : [1m6[0m
+INFO:SoC:IRQ Handler (up to [1m32[0m Locations).
+IRQ Locations: (2)
+- [4muart[0m   : [1m0[0m
+- [4mtimer0[0m : [1m1[0m
+INFO:SoC:[1m--------------------------------------------------------------------------------[0m
+Variant "full+cfu+debug" already known.
+make: Entering directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware'
+mkdir -p modules
+make -C modules -f /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/Makefile
+make[1]: Entering directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/modules'
+mkdir -p xgmii_ethernet
+make MOD=xgmii_ethernet -C xgmii_ethernet -f /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/xgmii_ethernet/Makefile
+make[2]: Entering directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/modules/xgmii_ethernet'
+cc -c -Wall -O3 -ggdb -fPIC -Werror -I/tmp/isaac-cfu-playground-review/third_party/python/pythondata-misc-tapcfg/pythondata_misc_tapcfg/data/src/include -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/xgmii_ethernet/../.. -o xgmii_ethernet.o /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/xgmii_ethernet/xgmii_ethernet.c
+cc -Wall -O3 -ggdb -fPIC -Werror -I/tmp/isaac-cfu-playground-review/third_party/python/pythondata-misc-tapcfg/pythondata_misc_tapcfg/data/src/include -c -o tapcfg.o /tmp/isaac-cfu-playground-review/third_party/python/pythondata-misc-tapcfg/pythondata_misc_tapcfg/data/src/lib/tapcfg.c
+cc -Wall -O3 -ggdb -fPIC -Werror -I/tmp/isaac-cfu-playground-review/third_party/python/pythondata-misc-tapcfg/pythondata_misc_tapcfg/data/src/include -c -o taplog.o /tmp/isaac-cfu-playground-review/third_party/python/pythondata-misc-tapcfg/pythondata_misc_tapcfg/data/src/lib/taplog.c
+cc -levent -shared -fPIC -Wl,-soname,xgmii_ethernet.so -o xgmii_ethernet.so xgmii_ethernet.o tapcfg.o taplog.o
+make[2]: Leaving directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/modules/xgmii_ethernet'
+cp xgmii_ethernet/xgmii_ethernet.so xgmii_ethernet.so
+mkdir -p ethernet
+make MOD=ethernet -C ethernet -f /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/ethernet/Makefile
+make[2]: Entering directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/modules/ethernet'
+cc -c -Wall -O3 -ggdb -fPIC -Werror -I/tmp/isaac-cfu-playground-review/third_party/python/pythondata-misc-tapcfg/pythondata_misc_tapcfg/data/src/include -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/ethernet/../.. -o ethernet.o /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/ethernet/ethernet.c
+cc -Wall -O3 -ggdb -fPIC -Werror -I/tmp/isaac-cfu-playground-review/third_party/python/pythondata-misc-tapcfg/pythondata_misc_tapcfg/data/src/include -c -o tapcfg.o /tmp/isaac-cfu-playground-review/third_party/python/pythondata-misc-tapcfg/pythondata_misc_tapcfg/data/src/lib/tapcfg.c
+cc -Wall -O3 -ggdb -fPIC -Werror -I/tmp/isaac-cfu-playground-review/third_party/python/pythondata-misc-tapcfg/pythondata_misc_tapcfg/data/src/include -c -o taplog.o /tmp/isaac-cfu-playground-review/third_party/python/pythondata-misc-tapcfg/pythondata_misc_tapcfg/data/src/lib/taplog.c
+cc -levent -shared -fPIC -Wl,-soname,ethernet.so -o ethernet.so ethernet.o tapcfg.o taplog.o
+make[2]: Leaving directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/modules/ethernet'
+cp ethernet/ethernet.so ethernet.so
+mkdir -p serial2console
+make MOD=serial2console -C serial2console -f /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/serial2console/Makefile
+make[2]: Entering directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/modules/serial2console'
+cc -c -Wall -O3 -ggdb -fPIC -Werror -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/serial2console/../.. -o serial2console.o /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/serial2console/serial2console.c
+cc -levent -shared -fPIC -Wl,-soname,serial2console.so -o serial2console.so serial2console.o
+rm serial2console.o
+make[2]: Leaving directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/modules/serial2console'
+cp serial2console/serial2console.so serial2console.so
+mkdir -p serial2tcp
+make MOD=serial2tcp -C serial2tcp -f /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/serial2tcp/Makefile
+make[2]: Entering directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/modules/serial2tcp'
+cc -c -Wall -O3 -ggdb -fPIC -Werror -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/serial2tcp/../.. -o serial2tcp.o /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/serial2tcp/serial2tcp.c
+cc -levent -shared -fPIC -Wl,-soname,serial2tcp.so -o serial2tcp.so serial2tcp.o
+rm serial2tcp.o
+make[2]: Leaving directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/modules/serial2tcp'
+cp serial2tcp/serial2tcp.so serial2tcp.so
+mkdir -p clocker
+make MOD=clocker -C clocker -f /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/clocker/Makefile
+make[2]: Entering directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/modules/clocker'
+cc -c -Wall -O3 -ggdb -fPIC -Werror -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/clocker/../.. -o clocker.o /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/clocker/clocker.c
+cc -levent -shared -fPIC -Wl,-soname,clocker.so -o clocker.so clocker.o
+rm clocker.o
+make[2]: Leaving directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/modules/clocker'
+cp clocker/clocker.so clocker.so
+mkdir -p spdeeprom
+make MOD=spdeeprom -C spdeeprom -f /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/spdeeprom/Makefile
+make[2]: Entering directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/modules/spdeeprom'
+cc -c -Wall -O3 -ggdb -fPIC -Werror -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/spdeeprom/../.. -o spdeeprom.o /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/spdeeprom/spdeeprom.c
+cc -levent -shared -fPIC -Wl,-soname,spdeeprom.so -o spdeeprom.so spdeeprom.o
+rm spdeeprom.o
+make[2]: Leaving directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/modules/spdeeprom'
+cp spdeeprom/spdeeprom.so spdeeprom.so
+mkdir -p gmii_ethernet
+make MOD=gmii_ethernet -C gmii_ethernet -f /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/gmii_ethernet/Makefile
+make[2]: Entering directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/modules/gmii_ethernet'
+cc -c -Wall -O3 -ggdb -fPIC -Werror -I/tmp/isaac-cfu-playground-review/third_party/python/pythondata-misc-tapcfg/pythondata_misc_tapcfg/data/src/include -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/gmii_ethernet/../.. -o gmii_ethernet.o /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules/gmii_ethernet/gmii_ethernet.c
+cc -Wall -O3 -ggdb -fPIC -Werror -I/tmp/isaac-cfu-playground-review/third_party/python/pythondata-misc-tapcfg/pythondata_misc_tapcfg/data/src/include -c -o tapcfg.o /tmp/isaac-cfu-playground-review/third_party/python/pythondata-misc-tapcfg/pythondata_misc_tapcfg/data/src/lib/tapcfg.c
+cc -Wall -O3 -ggdb -fPIC -Werror -I/tmp/isaac-cfu-playground-review/third_party/python/pythondata-misc-tapcfg/pythondata_misc_tapcfg/data/src/include -c -o taplog.o /tmp/isaac-cfu-playground-review/third_party/python/pythondata-misc-tapcfg/pythondata_misc_tapcfg/data/src/lib/taplog.c
+cc -levent -shared -fPIC -Wl,-soname,gmii_ethernet.so -o gmii_ethernet.so gmii_ethernet.o tapcfg.o taplog.o
+make[2]: Leaving directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/modules/gmii_ethernet'
+cp gmii_ethernet/gmii_ethernet.so gmii_ethernet.so
+make[1]: Leaving directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/modules'
+mkdir -p /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/obj_dir
+cc -c -ggdb -Wall -O0   -o /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/obj_dir/libdylib.o /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/libdylib.c
+cc -c -ggdb -Wall -O0   -o /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/obj_dir/modules.o /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/modules.c
+cc -c -ggdb -Wall -O0   -o /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/obj_dir/pads.o /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/pads.c
+cc -c -ggdb -Wall -O0   -o /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/obj_dir/parse.o /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/parse.c
+cc -c -ggdb -Wall -O0   -o /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/obj_dir/sim.o /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/sim.c
+verilator -Wno-fatal -O3 --cc /tmp/cfu-sequence-evaluation-20261120/depth/sim/cfu_with_trace.sv --cc /tmp/isaac-cfu-playground-review/third_party/python/pythondata_cpu_vexriscv/pythondata_cpu_vexriscv/verilog/VexRiscv_FullCfuDebug.v --cc /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v  --top-module sim --exe \
+	-DPRINTF_COND=0 \
+	sim_init.cpp /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/veril.cpp libdylib.o modules.o pads.o parse.o sim.o \
+	--top-module sim \
+	 \
+	-CFLAGS "-ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core" \
+	-LDFLAGS "-lpthread -Wl,--no-as-needed -ljson-c -lz -lm -lstdc++ -Wl,--no-as-needed -ldl -levent" \
+	--trace \
+	 \
+	 \
+	--unroll-count 256 \
+	--output-split 5000 \
+	--output-split-cfuncs 500 \
+	--output-split-ctrace 500 \
+	 \
+	-Wno-BLKANDNBLK \
+	-Wno-WIDTH
+%Warning-CASEINCOMPLETE: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1465:3: Case values incompletely covered (example pattern 0x3)
+                                                                                              : ... In instance sim
+ 1465 |   case (csr_bankarray_interface0_bank_bus_adr[8:0])
+      |   ^~~~
+                         ... Use "/* verilator lint_off CASEINCOMPLETE */" and lint_on around source to disable this message.
+%Warning-CASEINCOMPLETE: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1489:3: Case values incompletely covered (example pattern 0x1)
+                                                                                              : ... In instance sim
+ 1489 |   case (csr_bankarray_interface1_bank_bus_adr[8:0])
+      |   ^~~~
+%Warning-CASEINCOMPLETE: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1497:3: Case values incompletely covered (example pattern 0x1)
+                                                                                              : ... In instance sim
+ 1497 |   case (csr_bankarray_interface2_bank_bus_adr[8:0])
+      |   ^~~~
+%Warning-CASEINCOMPLETE: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1509:3: Case values incompletely covered (example pattern 0x1)
+                                                                                              : ... In instance sim
+ 1509 |   case (csr_bankarray_interface3_bank_bus_adr[8:0])
+      |   ^~~~
+%Warning-CASEINCOMPLETE: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1521:3: Case values incompletely covered (example pattern 0x8)
+                                                                                              : ... In instance sim
+ 1521 |   case (csr_bankarray_interface4_bank_bus_adr[8:0])
+      |   ^~~~
+%Warning-CASEINCOMPLETE: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1576:3: Case values incompletely covered (example pattern 0x8)
+                                                                                              : ... In instance sim
+ 1576 |   case (csr_bankarray_interface5_bank_bus_adr[8:0])
+      |   ^~~~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:503:12: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  503 |  interrupt <= 32'd0;
+      |            ^~
+                  *** See the manual before disabling this,
+                  else you may end up with different sim results.
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:504:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  504 |  interrupt[1] <= timer_irq;
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:505:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  505 |  interrupt[0] <= uart_irq;
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:514:11: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  514 |  sram0_we <= 4'd0;
+      |           ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:515:14: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  515 |  sram0_we[0] <= (((interface0_ram_bus_cyc & interface0_ram_bus_stb) & interface0_ram_bus_we) & interface0_ram_bus_sel[0]);
+      |              ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:516:14: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  516 |  sram0_we[1] <= (((interface0_ram_bus_cyc & interface0_ram_bus_stb) & interface0_ram_bus_we) & interface0_ram_bus_sel[1]);
+      |              ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:517:14: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  517 |  sram0_we[2] <= (((interface0_ram_bus_cyc & interface0_ram_bus_stb) & interface0_ram_bus_we) & interface0_ram_bus_sel[2]);
+      |              ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:518:14: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  518 |  sram0_we[3] <= (((interface0_ram_bus_cyc & interface0_ram_bus_stb) & interface0_ram_bus_we) & interface0_ram_bus_sel[3]);
+      |              ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:524:11: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  524 |  sram1_we <= 4'd0;
+      |           ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:525:14: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  525 |  sram1_we[0] <= (((interface1_ram_bus_cyc & interface1_ram_bus_stb) & interface1_ram_bus_we) & interface1_ram_bus_sel[0]);
+      |              ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:526:14: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  526 |  sram1_we[1] <= (((interface1_ram_bus_cyc & interface1_ram_bus_stb) & interface1_ram_bus_we) & interface1_ram_bus_sel[1]);
+      |              ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:527:14: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  527 |  sram1_we[2] <= (((interface1_ram_bus_cyc & interface1_ram_bus_stb) & interface1_ram_bus_we) & interface1_ram_bus_sel[2]);
+      |              ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:528:14: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  528 |  sram1_we[3] <= (((interface1_ram_bus_cyc & interface1_ram_bus_stb) & interface1_ram_bus_we) & interface1_ram_bus_sel[3]);
+      |              ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:572:16: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  572 |  uart_tx_clear <= 1'd0;
+      |                ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:574:17: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  574 |   uart_tx_clear <= 1'd1;
+      |                 ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:580:16: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  580 |  uart_rx_clear <= 1'd0;
+      |                ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:582:17: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  582 |   uart_rx_clear <= 1'd1;
+      |                 ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:605:26: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  605 |  uart_tx_fifo_wrport_adr <= 4'd0;
+      |                          ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:607:27: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  607 |   uart_tx_fifo_wrport_adr <= (uart_tx_fifo_produce - 1'd1);
+      |                           ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:637:26: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  637 |  uart_rx_fifo_wrport_adr <= 4'd0;
+      |                          ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:639:27: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  639 |   uart_rx_fifo_wrport_adr <= (uart_rx_fifo_produce - 1'd1);
+      |                           ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:656:19: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  656 |  timer_zero_clear <= 1'd0;
+      |                   ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:658:20: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  658 |   timer_zero_clear <= 1'd1;
+      |                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:665:20: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  665 |  simsoc_next_state <= 1'd0;
+      |                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:666:20: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  666 |  simsoc_next_state <= simsoc_state;
+      |                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:669:22: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  669 |    simsoc_next_state <= 1'd0;
+      |                      ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:673:23: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  673 |     simsoc_next_state <= 1'd1;
+      |                       ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:679:24: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  679 |  simsoc_wishbone_dat_r <= 32'd0;
+      |                        ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:682:26: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  682 |    simsoc_wishbone_dat_r <= simsoc_dat_r;
+      |                          ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:689:22: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  689 |  simsoc_wishbone_ack <= 1'd0;
+      |                      ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:692:24: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  692 |    simsoc_wishbone_ack <= 1'd1;
+      |                        ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:699:13: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  699 |  simsoc_adr <= 14'd0;
+      |             ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:705:16: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  705 |     simsoc_adr <= simsoc_wishbone_adr;
+      |                ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:711:12: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  711 |  simsoc_we <= 1'd0;
+      |            ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:717:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  717 |     simsoc_we <= (simsoc_wishbone_we & (simsoc_wishbone_sel != 1'd0));
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:723:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  723 |  simsoc_dat_w <= 32'd0;
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:728:17: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  728 |    simsoc_dat_w <= simsoc_wishbone_dat_w;
+      |                 ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:748:12: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  748 |  slave_sel <= 5'd0;
+      |            ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:749:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  749 |  slave_sel[0] <= (shared_adr[29:6] == 24'd15732480);
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:750:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  750 |  slave_sel[1] <= (shared_adr[29:9] == 1'd0);
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:751:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  751 |  slave_sel[2] <= (shared_adr[29:11] == 16'd32768);
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:752:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  752 |  slave_sel[3] <= (shared_adr[29:23] == 6'd32);
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:753:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  753 |  slave_sel[4] <= (shared_adr[29:14] == 16'd61440);
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:796:13: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  796 |  shared_ack <= 1'd0;
+      |             ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:797:13: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  797 |  shared_ack <= ((((vexriscv_debug_bus_ack | ram_bus_ack) | interface0_ram_bus_ack) | interface1_ram_bus_ack) | simsoc_wishbone_ack);
+      |             ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:799:14: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  799 |   shared_ack <= 1'd1;
+      |              ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:804:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  804 |  shared_dat_r <= 32'd0;
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:805:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  805 |  shared_dat_r <= ((((({32{slave_sel_r[0]}} & vexriscv_debug_bus_dat_r) | ({32{slave_sel_r[1]}} & ram_bus_dat_r)) | ({32{slave_sel_r[2]}} & interface0_ram_bus_dat_r)) | ({32{slave_sel_r[3]}} & interface1_ram_bus_dat_r)) | ({32{slave_sel_r[4]}} & simsoc_wishbone_dat_r));
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:807:16: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  807 |   shared_dat_r <= 32'd4294967295;
+      |                ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:812:8: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                      : ... In instance sim
+                                                                                      : ... Suggest blocking assignments (=)
+  812 |  error <= 1'd0;
+      |        ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:814:9: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                      : ... In instance sim
+                                                                                      : ... Suggest blocking assignments (=)
+  814 |   error <= 1'd1;
+      |         ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:821:35: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  821 |  csr_bankarray_csrbank0_reset0_re <= 1'd0;
+      |                                   ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:823:36: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  823 |   csr_bankarray_csrbank0_reset0_re <= csr_bankarray_interface0_bank_bus_we;
+      |                                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:827:35: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  827 |  csr_bankarray_csrbank0_reset0_we <= 1'd0;
+      |                                   ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:829:36: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  829 |   csr_bankarray_csrbank0_reset0_we <= (~csr_bankarray_interface0_bank_bus_we);
+      |                                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:834:37: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  834 |  csr_bankarray_csrbank0_scratch0_we <= 1'd0;
+      |                                     ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:836:38: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  836 |   csr_bankarray_csrbank0_scratch0_we <= (~csr_bankarray_interface0_bank_bus_we);
+      |                                      ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:840:37: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  840 |  csr_bankarray_csrbank0_scratch0_re <= 1'd0;
+      |                                     ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:842:38: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  842 |   csr_bankarray_csrbank0_scratch0_re <= csr_bankarray_interface0_bank_bus_we;
+      |                                      ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:847:39: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  847 |  csr_bankarray_csrbank0_bus_errors_re <= 1'd0;
+      |                                       ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:849:40: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  849 |   csr_bankarray_csrbank0_bus_errors_re <= csr_bankarray_interface0_bank_bus_we;
+      |                                        ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:853:39: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  853 |  csr_bankarray_csrbank0_bus_errors_we <= 1'd0;
+      |                                       ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:855:40: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  855 |   csr_bankarray_csrbank0_bus_errors_we <= (~csr_bankarray_interface0_bank_bus_we);
+      |                                        ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:859:10: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  859 |  soc_rst <= 1'd0;
+      |          ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:861:11: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  861 |   soc_rst <= reset_storage[0];
+      |           ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:871:31: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  871 |  csr_bankarray_sram_bus_dat_r <= 32'd0;
+      |                               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:873:32: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  873 |   csr_bankarray_sram_bus_dat_r <= csr_bankarray_dat_r;
+      |                                ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:880:12: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  880 |  finish_we <= 1'd0;
+      |            ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:882:13: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  882 |   finish_we <= (~csr_bankarray_interface1_bank_bus_we);
+      |             ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:886:12: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  886 |  finish_re <= 1'd0;
+      |            ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:888:13: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  888 |   finish_re <= csr_bankarray_interface1_bank_bus_we;
+      |             ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:894:36: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  894 |  csr_bankarray_csrbank2_marker0_re <= 1'd0;
+      |                                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:896:37: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  896 |   csr_bankarray_csrbank2_marker0_re <= csr_bankarray_interface2_bank_bus_we;
+      |                                     ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:900:36: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  900 |  csr_bankarray_csrbank2_marker0_we <= 1'd0;
+      |                                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:902:37: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  902 |   csr_bankarray_csrbank2_marker0_we <= (~csr_bankarray_interface2_bank_bus_we);
+      |                                     ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:909:36: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  909 |  csr_bankarray_csrbank3_enable0_we <= 1'd0;
+      |                                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:911:37: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  911 |   csr_bankarray_csrbank3_enable0_we <= (~csr_bankarray_interface3_bank_bus_we);
+      |                                     ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:915:36: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  915 |  csr_bankarray_csrbank3_enable0_re <= 1'd0;
+      |                                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:917:37: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  917 |   csr_bankarray_csrbank3_enable0_re <= csr_bankarray_interface3_bank_bus_we;
+      |                                     ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:924:34: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  924 |  csr_bankarray_csrbank4_load0_we <= 1'd0;
+      |                                  ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:926:35: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  926 |   csr_bankarray_csrbank4_load0_we <= (~csr_bankarray_interface4_bank_bus_we);
+      |                                   ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:930:34: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  930 |  csr_bankarray_csrbank4_load0_re <= 1'd0;
+      |                                  ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:932:35: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  932 |   csr_bankarray_csrbank4_load0_re <= csr_bankarray_interface4_bank_bus_we;
+      |                                   ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:937:36: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  937 |  csr_bankarray_csrbank4_reload0_re <= 1'd0;
+      |                                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:939:37: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  939 |   csr_bankarray_csrbank4_reload0_re <= csr_bankarray_interface4_bank_bus_we;
+      |                                     ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:943:36: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  943 |  csr_bankarray_csrbank4_reload0_we <= 1'd0;
+      |                                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:945:37: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  945 |   csr_bankarray_csrbank4_reload0_we <= (~csr_bankarray_interface4_bank_bus_we);
+      |                                     ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:950:32: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  950 |  csr_bankarray_csrbank4_en0_re <= 1'd0;
+      |                                ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:952:33: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  952 |   csr_bankarray_csrbank4_en0_re <= csr_bankarray_interface4_bank_bus_we;
+      |                                 ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:956:32: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  956 |  csr_bankarray_csrbank4_en0_we <= 1'd0;
+      |                                ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:958:33: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  958 |   csr_bankarray_csrbank4_en0_we <= (~csr_bankarray_interface4_bank_bus_we);
+      |                                 ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:963:42: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  963 |  csr_bankarray_csrbank4_update_value0_we <= 1'd0;
+      |                                          ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:965:43: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  965 |   csr_bankarray_csrbank4_update_value0_we <= (~csr_bankarray_interface4_bank_bus_we);
+      |                                           ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:969:42: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  969 |  csr_bankarray_csrbank4_update_value0_re <= 1'd0;
+      |                                          ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:971:43: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  971 |   csr_bankarray_csrbank4_update_value0_re <= csr_bankarray_interface4_bank_bus_we;
+      |                                           ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:976:34: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  976 |  csr_bankarray_csrbank4_value_re <= 1'd0;
+      |                                  ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:978:35: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  978 |   csr_bankarray_csrbank4_value_re <= csr_bankarray_interface4_bank_bus_we;
+      |                                   ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:982:34: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  982 |  csr_bankarray_csrbank4_value_we <= 1'd0;
+      |                                  ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:984:35: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  984 |   csr_bankarray_csrbank4_value_we <= (~csr_bankarray_interface4_bank_bus_we);
+      |                                   ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:989:38: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  989 |  csr_bankarray_csrbank4_ev_status_re <= 1'd0;
+      |                                      ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:991:39: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  991 |   csr_bankarray_csrbank4_ev_status_re <= csr_bankarray_interface4_bank_bus_we;
+      |                                       ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:995:38: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  995 |  csr_bankarray_csrbank4_ev_status_we <= 1'd0;
+      |                                      ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:997:39: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                       : ... In instance sim
+                                                                                       : ... Suggest blocking assignments (=)
+  997 |   csr_bankarray_csrbank4_ev_status_we <= (~csr_bankarray_interface4_bank_bus_we);
+      |                                       ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1002:39: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1002 |  csr_bankarray_csrbank4_ev_pending_we <= 1'd0;
+      |                                       ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1004:40: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1004 |   csr_bankarray_csrbank4_ev_pending_we <= (~csr_bankarray_interface4_bank_bus_we);
+      |                                        ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1008:39: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1008 |  csr_bankarray_csrbank4_ev_pending_re <= 1'd0;
+      |                                       ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1010:40: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1010 |   csr_bankarray_csrbank4_ev_pending_re <= csr_bankarray_interface4_bank_bus_we;
+      |                                        ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1015:39: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1015 |  csr_bankarray_csrbank4_ev_enable0_re <= 1'd0;
+      |                                       ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1017:40: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1017 |   csr_bankarray_csrbank4_ev_enable0_re <= csr_bankarray_interface4_bank_bus_we;
+      |                                        ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1021:39: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1021 |  csr_bankarray_csrbank4_ev_enable0_we <= 1'd0;
+      |                                       ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1023:40: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1023 |   csr_bankarray_csrbank4_ev_enable0_we <= (~csr_bankarray_interface4_bank_bus_we);
+      |                                        ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1043:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1043 |  uart_rxtx_re <= 1'd0;
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1045:16: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1045 |   uart_rxtx_re <= csr_bankarray_interface5_bank_bus_we;
+      |                ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1049:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1049 |  uart_rxtx_we <= 1'd0;
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1051:16: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1051 |   uart_rxtx_we <= (~csr_bankarray_interface5_bank_bus_we);
+      |                ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1056:35: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1056 |  csr_bankarray_csrbank5_txfull_re <= 1'd0;
+      |                                   ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1058:36: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1058 |   csr_bankarray_csrbank5_txfull_re <= csr_bankarray_interface5_bank_bus_we;
+      |                                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1062:35: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1062 |  csr_bankarray_csrbank5_txfull_we <= 1'd0;
+      |                                   ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1064:36: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1064 |   csr_bankarray_csrbank5_txfull_we <= (~csr_bankarray_interface5_bank_bus_we);
+      |                                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1069:36: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1069 |  csr_bankarray_csrbank5_rxempty_we <= 1'd0;
+      |                                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1071:37: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1071 |   csr_bankarray_csrbank5_rxempty_we <= (~csr_bankarray_interface5_bank_bus_we);
+      |                                     ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1075:36: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1075 |  csr_bankarray_csrbank5_rxempty_re <= 1'd0;
+      |                                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1077:37: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1077 |   csr_bankarray_csrbank5_rxempty_re <= csr_bankarray_interface5_bank_bus_we;
+      |                                     ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1082:38: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1082 |  csr_bankarray_csrbank5_ev_status_we <= 1'd0;
+      |                                      ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1084:39: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1084 |   csr_bankarray_csrbank5_ev_status_we <= (~csr_bankarray_interface5_bank_bus_we);
+      |                                       ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1088:38: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1088 |  csr_bankarray_csrbank5_ev_status_re <= 1'd0;
+      |                                      ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1090:39: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1090 |   csr_bankarray_csrbank5_ev_status_re <= csr_bankarray_interface5_bank_bus_we;
+      |                                       ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1095:39: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1095 |  csr_bankarray_csrbank5_ev_pending_re <= 1'd0;
+      |                                       ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1097:40: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1097 |   csr_bankarray_csrbank5_ev_pending_re <= csr_bankarray_interface5_bank_bus_we;
+      |                                        ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1101:39: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1101 |  csr_bankarray_csrbank5_ev_pending_we <= 1'd0;
+      |                                       ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1103:40: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1103 |   csr_bankarray_csrbank5_ev_pending_we <= (~csr_bankarray_interface5_bank_bus_we);
+      |                                        ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1108:39: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1108 |  csr_bankarray_csrbank5_ev_enable0_re <= 1'd0;
+      |                                       ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1110:40: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1110 |   csr_bankarray_csrbank5_ev_enable0_re <= csr_bankarray_interface5_bank_bus_we;
+      |                                        ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1114:39: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1114 |  csr_bankarray_csrbank5_ev_enable0_we <= 1'd0;
+      |                                       ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1116:40: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1116 |   csr_bankarray_csrbank5_ev_enable0_we <= (~csr_bankarray_interface5_bank_bus_we);
+      |                                        ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1121:36: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1121 |  csr_bankarray_csrbank5_txempty_we <= 1'd0;
+      |                                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1123:37: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1123 |   csr_bankarray_csrbank5_txempty_we <= (~csr_bankarray_interface5_bank_bus_we);
+      |                                     ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1127:36: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1127 |  csr_bankarray_csrbank5_txempty_re <= 1'd0;
+      |                                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1129:37: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1129 |   csr_bankarray_csrbank5_txempty_re <= csr_bankarray_interface5_bank_bus_we;
+      |                                     ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1134:35: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1134 |  csr_bankarray_csrbank5_rxfull_re <= 1'd0;
+      |                                   ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1136:36: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1136 |   csr_bankarray_csrbank5_rxfull_re <= csr_bankarray_interface5_bank_bus_we;
+      |                                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1140:35: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1140 |  csr_bankarray_csrbank5_rxfull_we <= 1'd0;
+      |                                   ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1142:36: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1142 |   csr_bankarray_csrbank5_rxfull_we <= (~csr_bankarray_interface5_bank_bus_we);
+      |                                    ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1150:21: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1150 |  uart_status_status <= 2'd0;
+      |                     ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1151:24: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1151 |  uart_status_status[0] <= uart_tx0;
+      |                        ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1152:24: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1152 |  uart_status_status[1] <= uart_rx0;
+      |                        ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1157:22: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1157 |  uart_pending_status <= 2'd0;
+      |                      ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1158:25: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1158 |  uart_pending_status[0] <= uart_tx1;
+      |                         ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1159:25: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1159 |  uart_pending_status[1] <= uart_rx1;
+      |                         ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1197:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1197 |  array_muxed0 <= 30'd0;
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1203:17: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1203 |    array_muxed0 <= dbus_dbus_adr;
+      |                 ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1208:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1208 |  array_muxed1 <= 32'd0;
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1214:17: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1214 |    array_muxed1 <= dbus_dbus_dat_w;
+      |                 ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1219:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1219 |  array_muxed2 <= 4'd0;
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1225:17: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1225 |    array_muxed2 <= dbus_dbus_sel;
+      |                 ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1230:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1230 |  array_muxed3 <= 1'd0;
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1236:17: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1236 |    array_muxed3 <= dbus_dbus_cyc;
+      |                 ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1241:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1241 |  array_muxed4 <= 1'd0;
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1247:17: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1247 |    array_muxed4 <= dbus_dbus_stb;
+      |                 ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1252:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1252 |  array_muxed5 <= 1'd0;
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1258:17: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1258 |    array_muxed5 <= dbus_dbus_we;
+      |                 ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1263:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1263 |  array_muxed6 <= 3'd0;
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1269:17: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1269 |    array_muxed6 <= dbus_dbus_cti;
+      |                 ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1274:15: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1274 |  array_muxed7 <= 2'd0;
+      |               ^~
+%Warning-COMBDLY: /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1280:17: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                        : ... In instance sim
+                                                                                        : ... Suggest blocking assignments (=)
+ 1280 |    array_muxed7 <= dbus_dbus_bte;
+      |                 ^~
+make -j -C /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/obj_dir -f Vsim.mk Vsim
+make[1]: Entering directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/obj_dir'
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core  -Os -c -o veril.o /tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core/veril.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core  -Os -c -o sim_init.o ../sim_init.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core  -Os -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core  -Os -c -o verilated_dpi.o /usr/share/verilator/include/verilated_dpi.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core  -Os -c -o verilated_vcd_c.o /usr/share/verilator/include/verilated_vcd_c.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core  -Os -c -o Vsim.o Vsim.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core  -Os -c -o Vsim_sim.o Vsim_sim.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core  -Os -c -o Vsim___024unit.o Vsim___024unit.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core  -Os -c -o Vsim_VexRiscv.o Vsim_VexRiscv.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core  -Os -c -o Vsim_VexRiscv__1.o Vsim_VexRiscv__1.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core  -Os -c -o Vsim_VexRiscv__2.o Vsim_VexRiscv__2.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core  -Os -c -o Vsim__Dpi.o Vsim__Dpi.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core  -Os -c -o Vsim__Trace.o Vsim__Trace.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core   -c -o Vsim__Slow.o Vsim__Slow.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core   -c -o Vsim_sim__Slow.o Vsim_sim__Slow.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core   -c -o Vsim___024unit__Slow.o Vsim___024unit__Slow.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core   -c -o Vsim_VexRiscv__Slow.o Vsim_VexRiscv__Slow.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core   -c -o Vsim_VexRiscv__1__Slow.o Vsim_VexRiscv__1__Slow.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core   -c -o Vsim_VexRiscv__2__Slow.o Vsim_VexRiscv__2__Slow.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core   -c -o Vsim__Syms.o Vsim__Syms.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core   -c -o Vsim__Trace__Slow.o Vsim__Trace__Slow.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -ggdb -Wall -O0   -I/tmp/isaac-cfu-playground-review/third_party/python/litex/litex/build/sim/core   -c -o Vsim__Trace__1__Slow.o Vsim__Trace__1__Slow.cpp
+ar -cr Vsim__ALL.a Vsim.o Vsim_sim.o Vsim___024unit.o Vsim_VexRiscv.o Vsim_VexRiscv__1.o Vsim_VexRiscv__2.o Vsim__Dpi.o Vsim__Trace.o Vsim__Slow.o Vsim_sim__Slow.o Vsim___024unit__Slow.o Vsim_VexRiscv__Slow.o Vsim_VexRiscv__1__Slow.o Vsim_VexRiscv__2__Slow.o Vsim__Syms.o Vsim__Trace__Slow.o Vsim__Trace__1__Slow.o
+ranlib Vsim__ALL.a
+g++    veril.o sim_init.o verilated.o verilated_dpi.o verilated_vcd_c.o Vsim__ALL.a   libdylib.o modules.o pads.o parse.o sim.o -lpthread -Wl,--no-as-needed -ljson-c -lz -lm -lstdc++ -Wl,--no-as-needed -ldl -levent    -o Vsim
+make[1]: Leaving directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/obj_dir'
+make: Leaving directory '/tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware'
+[warn] Epoll ADD(1) on fd 0 failed. Old events were 0; read change was 1 (add); write change was 0 (none); close change was 0 (none): Operation not permitted
+[serial2tcp] loaded (0x5634ff459090)
+[xgmii_ethernet] loaded (0x5634ff459090)
+[spdeeprom] loaded (addr = 0x0)
+[serial2console] loaded (0x5634ff459090)
+[clocker] loaded
+[gmii_ethernet] loaded (0x5634ff459090)
+[ethernet] loaded (0x5634ff459090)
+[clocker] sys_clk: freq_hz=1000000, phase_deg=0
+ISAAC_CFU_CYCLES_HEX=0000000000001eb3
+ISAAC_CFU_INSTRUCTIONS_HEX=0000000000001250
+ISAAC_CFU_BENCH_PASS
+- /tmp/cfu-sequence-evaluation-20261120/depth/sim/gateware/sim.v:1436: Verilog $finish
+

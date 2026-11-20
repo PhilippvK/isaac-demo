@@ -1,0 +1,4 @@
+pipeline:
+  stage_budget: 3
+  weights:
+    MUL: 3

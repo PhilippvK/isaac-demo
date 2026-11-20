@@ -1,0 +1,170 @@
+{
+  "static_encoding_validation": "passed",
+  "disassembly": "/tmp/cfu-sequence-evaluation-20261120/weighted/firmware/firmware.dump",
+  "disassembly_sha256": "23e5c8c370ecfabe431ce762944934489247a7f10bc66ae787c4f65ca5ca63f0",
+  "manifest": "/tmp/cfu-sequence-evaluation-20261120/sequence_manifest.json",
+  "manifest_sha256": "99756ae7dda1e8c27db9e329904b2a16801766835f5cbd9bb0538e003d71e24f",
+  "static_custom_instruction_count": 17,
+  "instruction_counts": {
+    "XIsaac.ADD_XOR3.execute": 7,
+    "XIsaac.ADD_XOR3.prepare": 6,
+    "XIsaac.XOR_ADD_MUL4.prepare": 2,
+    "XIsaac.XOR_ADD_MUL4.execute": 2
+  },
+  "sites": [
+    {
+      "address": "0x8c",
+      "word": "0x0005158b",
+      "instruction": "XIsaac.ADD_XOR3.execute",
+      "function_id": 1,
+      "rd": 11,
+      "rs1": 10,
+      "rs2": 0
+    },
+    {
+      "address": "0xc4",
+      "word": "0x00c5800b",
+      "instruction": "XIsaac.ADD_XOR3.prepare",
+      "function_id": 0,
+      "rd": 0,
+      "rs1": 11,
+      "rs2": 12
+    },
+    {
+      "address": "0xcc",
+      "word": "0x0005958b",
+      "instruction": "XIsaac.ADD_XOR3.execute",
+      "function_id": 1,
+      "rd": 11,
+      "rs1": 11,
+      "rs2": 0
+    },
+    {
+      "address": "0xf4",
+      "word": "0x0005160b",
+      "instruction": "XIsaac.ADD_XOR3.execute",
+      "function_id": 1,
+      "rd": 12,
+      "rs1": 10,
+      "rs2": 0
+    },
+    {
+      "address": "0x12c",
+      "word": "0x00d6000b",
+      "instruction": "XIsaac.ADD_XOR3.prepare",
+      "function_id": 0,
+      "rd": 0,
+      "rs1": 12,
+      "rs2": 13
+    },
+    {
+      "address": "0x138",
+      "word": "0x00d6200b",
+      "instruction": "XIsaac.XOR_ADD_MUL4.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 12,
+      "rs2": 13
+    },
+    {
+      "address": "0x140",
+      "word": "0x0006160b",
+      "instruction": "XIsaac.ADD_XOR3.execute",
+      "function_id": 1,
+      "rd": 12,
+      "rs1": 12,
+      "rs2": 0
+    },
+    {
+      "address": "0x16c",
+      "word": "0x00a5b60b",
+      "instruction": "XIsaac.XOR_ADD_MUL4.execute",
+      "function_id": 3,
+      "rd": 12,
+      "rs1": 11,
+      "rs2": 10
+    },
+    {
+      "address": "0x1a4",
+      "word": "0x00d6000b",
+      "instruction": "XIsaac.ADD_XOR3.prepare",
+      "function_id": 0,
+      "rd": 0,
+      "rs1": 12,
+      "rs2": 13
+    },
+    {
+      "address": "0x1b0",
+      "word": "0x00d6000b",
+      "instruction": "XIsaac.ADD_XOR3.prepare",
+      "function_id": 0,
+      "rd": 0,
+      "rs1": 12,
+      "rs2": 13
+    },
+    {
+      "address": "0x1b8",
+      "word": "0x0006160b",
+      "instruction": "XIsaac.ADD_XOR3.execute",
+      "function_id": 1,
+      "rd": 12,
+      "rs1": 12,
+      "rs2": 0
+    },
+    {
+      "address": "0x224",
+      "word": "0x0058000b",
+      "instruction": "XIsaac.ADD_XOR3.prepare",
+      "function_id": 0,
+      "rd": 0,
+      "rs1": 16,
+      "rs2": 5
+    },
+    {
+      "address": "0x228",
+      "word": "0x0008978b",
+      "instruction": "XIsaac.ADD_XOR3.execute",
+      "function_id": 1,
+      "rd": 15,
+      "rs1": 17,
+      "rs2": 0
+    },
+    {
+      "address": "0x258",
+      "word": "0x0058200b",
+      "instruction": "XIsaac.XOR_ADD_MUL4.prepare",
+      "function_id": 2,
+      "rd": 0,
+      "rs1": 16,
+      "rs2": 5
+    },
+    {
+      "address": "0x25c",
+      "word": "0x00f8b38b",
+      "instruction": "XIsaac.XOR_ADD_MUL4.execute",
+      "function_id": 3,
+      "rd": 7,
+      "rs1": 17,
+      "rs2": 15
+    },
+    {
+      "address": "0x288",
+      "word": "0x0058000b",
+      "instruction": "XIsaac.ADD_XOR3.prepare",
+      "function_id": 0,
+      "rd": 0,
+      "rs1": 16,
+      "rs2": 5
+    },
+    {
+      "address": "0x298",
+      "word": "0x0008980b",
+      "instruction": "XIsaac.ADD_XOR3.execute",
+      "function_id": 1,
+      "rd": 16,
+      "rs1": 17,
+      "rs2": 0
+    }
+  ],
+  "execution_validation": "not checked by this verifier"
+}

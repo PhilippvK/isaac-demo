@@ -1,0 +1,56 @@
+[
+  {
+    "mode": "single",
+    "execute_latency_cycles": 1,
+    "checks": 390,
+    "firmware_sha256": "a7ce96681bb0476bc83709632d776e8fab8db41130fd3b33c67e7a95286fbb24",
+    "cfu_function_counts": {
+      "1": 261,
+      "0": 260,
+      "2": 129,
+      "3": 129
+    },
+    "cycles": 7093,
+    "instructions": 4688,
+    "validation": true,
+    "cpu_variant": "full+cfu+debug",
+    "runner": "verilator",
+    "measurement": "benchmark call plus counter-read overhead"
+  },
+  {
+    "mode": "depth",
+    "execute_latency_cycles": 3,
+    "checks": 390,
+    "firmware_sha256": "a7ce96681bb0476bc83709632d776e8fab8db41130fd3b33c67e7a95286fbb24",
+    "cfu_function_counts": {
+      "1": 261,
+      "0": 260,
+      "2": 129,
+      "3": 129
+    },
+    "cycles": 7859,
+    "instructions": 4688,
+    "validation": true,
+    "cpu_variant": "full+cfu+debug",
+    "runner": "verilator",
+    "measurement": "benchmark call plus counter-read overhead"
+  },
+  {
+    "mode": "weighted",
+    "execute_latency_cycles": 2,
+    "checks": 390,
+    "firmware_sha256": "a7ce96681bb0476bc83709632d776e8fab8db41130fd3b33c67e7a95286fbb24",
+    "cfu_function_counts": {
+      "1": 261,
+      "0": 260,
+      "2": 129,
+      "3": 129
+    },
+    "cycles": 7476,
+    "instructions": 4688,
+    "validation": true,
+    "cpu_variant": "full+cfu+debug",
+    "runner": "verilator",
+    "measurement": "benchmark call plus counter-read overhead"
+  }
+]
