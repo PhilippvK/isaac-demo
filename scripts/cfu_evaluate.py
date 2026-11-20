@@ -19,6 +19,7 @@ def main():
     parser.add_argument("--support-dir", type=Path, required=True)
     parser.add_argument("--gnu", type=Path, required=True)
     parser.add_argument("--selection", choices=("combined", "filtered_selected"), default="filtered_selected")
+    parser.add_argument("--pipeline-config", type=Path, help="Optional weighted CFU pipeline YAML")
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--instruction-trace", action="store_true")
     parser.add_argument("--runner", choices=("verilator", "renode", "fpga"), default="verilator")
@@ -52,8 +53,9 @@ def main():
         subprocess.run(list(map(str, command)), check=True, stdout=stdout)
     def python(script, *options):
         execute([sys.executable, scripts / script, *options])
+    pipeline_args = [] if args.pipeline_config is None else ["--pipeline-config", args.pipeline_config]
     execute([sys.executable, "-m", "isaac_toolkit.generate.hardware.cfu", "--index", index,
-             "--manifest", manifest, "--output", output / "rtl"])
+             "--manifest", manifest, "--output", output / "rtl", *pipeline_args])
     rtl = output / "rtl/cfu.sv"
     if args.runner == "fpga":
         python("cfu_arty.py", "--root", args.root, "--cfu", rtl, "--output", output / "soc")

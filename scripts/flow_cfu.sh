@@ -20,6 +20,10 @@ TRACE_ARGS=()
 if [[ ${CFU_INSTRUCTION_TRACE:-0} == 1 ]]; then
     TRACE_ARGS+=(--instruction-trace)
 fi
+PIPELINE_ARGS=()
+if [[ -n ${CFU_PIPELINE_CONFIG:-} ]]; then
+    PIPELINE_ARGS+=(--pipeline-config "$CFU_PIPELINE_CONFIG")
+fi
 RUNNER_ARGS=(--runner "${CFU_RUNNER:-verilator}")
 if [[ ${CFU_RUNNER:-verilator} == renode ]]; then
     : "${CFU_RENODE_EXECUTABLE:?Set CFU_RENODE_EXECUTABLE}"
@@ -40,4 +44,4 @@ fi
 python3 scripts/cfu_evaluate.py --run-dir "$DIR" --root "$CFU_PLAYGROUND_DIR" \
     --benchmark-dir "$BENCH_ROOT/src/$BENCH" --support-dir "$BENCH_ROOT/support" \
     --gnu "${ISAAC_GNU_INSTALL_DIR:-$PWD/install/gnu_cfu}" --selection "$SELECTION" \
-    --timeout "${CFU_SIM_TIMEOUT:-600}" "${TRACE_ARGS[@]}" "${RUNNER_ARGS[@]}"
+    --timeout "${CFU_SIM_TIMEOUT:-600}" "${TRACE_ARGS[@]}" "${RUNNER_ARGS[@]}" "${PIPELINE_ARGS[@]}"

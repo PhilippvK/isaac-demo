@@ -238,3 +238,69 @@ is needed before treating that whole difference as an isolated CFU speedup.
 The programming runner clears UART output through a handshake immediately
 before configuration, avoiding boot output from the previously loaded image
 when the FTDI port opens.
+
+## Optional weighted CFU pipelines
+
+CFU RTL generation can partition each candidate's RISC-V operation DAG across
+registered stages. The default remains the original one-cycle response. Enable
+pipeline placement in `demo_cfu` with:
+
+```bash
+export CFU_PIPELINE_CONFIG="$PWD/cfg/cfu_playground/pipeline.yaml"
+```
+
+The same file can be passed directly to `scripts/cfu_evaluate.py` or
+`python -m isaac_toolkit.generate.hardware.cfu` with `--pipeline-config`.
+For example:
+
+```yaml
+pipeline:
+  stage_budget: 4
+  default_weight: 1
+  weights:
+    MUL: 3
+```
+
+Weights are positive integer estimates of **combinational delay**, not cycle
+latencies. They use the candidate's operation names (`ADD`, `ADDI`, `MUL`, etc.);
+unknown names are rejected. The example is illustrative and has not been
+calibrated against FPGA or ASIC timing. Longnail resource-library files are a
+separate schema and cannot be passed here. There is no resource sharing.
+
+The scheduler follows dependencies, retaining parallel work within a stage.
+It cuts before an operation when the accumulated weight would exceed the budget.
+Casts and temporary aliases carry zero scheduling weight; typed assignments still
+preserve their truncation and signedness. Values needed in later stages, including
+original operands and shorter parallel paths, pass through matching registers.
+An individual operation heavier than the budget is rejected: surrounding registers
+cannot internally pipeline a multiplier or other indivisible operator.
+
+All operations in a generated CFU are padded to the same response latency,
+reported in `cfu_rtl.json`, alongside normalized configuration, per-operation
+stage assignments and pipeline register-bit counts. Stage zero computes before
+the accepting edge; a one-stage design has the original one-cycle response.
+A three-stage design produces its response at the third edge counting the
+accepting edge as the first. Reported latency excludes response backpressure.
+
+The interface allows one operation in flight. Inputs and function ID may change
+after acceptance without affecting that operation. Commands stall during
+computation; responses remain stable until accepted. Reset cancels pending work.
+At completion, a ready consumer permits another command at the following edge;
+the minimum command initiation interval equals the reported response latency.
+Internal datapath registers run freely; they are not reset or clock-gated, and
+are ignored until an accepted operation reaches its result stage.
+
+This option changes hardware timing, not instruction encoding or mathematical
+semantics. It does not add compiler sequences, 3+ inputs, split-phase execution,
+or automatic pipeline-aware selection costs. Existing fake-HLS/ISS selection
+costs do not model the added latency. Pipelining at an unchanged system clock
+usually increases cycles; any clock-frequency or execution-time benefit needs
+actual synthesis and benchmark measurements. If all operations fit the budget,
+no internal pipeline registers or multi-cycle controller are added.
+
+Run the generated-RTL protocol and arithmetic regressions with Icarus Verilog:
+
+```bash
+source scripts/env.sh
+python -m pytest isaac-toolkit/tests/unit-tests/backend/test_cfu_pipeline.py -q
+```
