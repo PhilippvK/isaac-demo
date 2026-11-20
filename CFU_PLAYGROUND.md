@@ -389,3 +389,68 @@ source reports/f4pga-integration-20261112/runtime-env.sh  # pinned Yosys, if ins
 source scripts/env.sh
 python -m pytest isaac-toolkit/tests/unit-tests/backend/test_cfu_sequence.py -q
 ```
+
+### Sequence benefit accounting and program evaluation
+
+A sequence consumes **two physical instructions per logical invocation**. New ISE
+names tables carry `instructions_per_invocation`; generated sequence targets also
+write an annotated `sequence_index.yml`. Existing one-instruction tables default
+to one. The `cfu_sequence` policy enforces two and rejects contradictory metadata.
+
+Utilization reports distinguish execution/invocation `count` from
+`emitted_instruction_count`. Preparation traces use `<operation>.prepare`, while
+execute traces retain the logical operation name. Estimated instruction savings
+are `invocations * num_fused_instrs - emitted_instruction_count`, charging all
+preparations, including unused replacements. Per-function counts retain both
+phases. An unpaired dynamic execute histogram is rejected instead of assuming free input
+transfer. These are structural instruction estimates, not measured runtime gains.
+
+The `instructions_per_invocation` field survives count/utilization aggregation
+without being summed across programs. Sequence score/count annotations reject
+legacy CSVs lacking the two-instruction cost. Negative/zero net savings remain
+visible in reports and cannot become positive selection benefit. Encoding analysis
+charges two function IDs per sequence. Selection now applies encoding cost linearly
+with the requested coefficient; the previous implementation accidentally squared
+the per-instruction encoding cost by shadowing that coefficient.
+
+Measured instruction counts already include both phases and must not be charged
+again. Per-instruction annotations now expose `instruction_reduction_rel` separately
+from `runtime_reduction_rel`. Sequence runtime annotations require measured relative
+cycle counts (`Run Cycles (rel.)` or `Cycles (rel.)`); instruction counts alone
+leave runtime unavailable. Existing single-instruction instruction-count proxies
+are explicitly labelled `runtime_metric_basis: instruction_count_proxy`.
+
+For measured program results, use:
+
+```bash
+python -m isaac_toolkit.utils.annotate_sequence_measurements /path/to/index.yml \
+  --measurements /path/to/results.json --output /path/to/annotated-index.yml
+```
+
+The JSON contains one `baseline` row and validated variant rows with `cycles`,
+`instructions`, `operations` (logical names), and optional `pipeline`. Runtime
+reduction derives from cycles at the same clock. Candidate-set improvements stay
+set-scoped; only isolated, unpipelined measurements produce individual measured
+candidate gains. Estimates and measurements use distinct metric names.
+
+A reproducible program-level experiment manually inserts three-input SHA-256
+Choice/Majority and a four-input **partial round** expression into Embench's full
+`nettle-sha256` benchmark:
+
+```bash
+source scripts/env.sh
+python scripts/cfu_sequence_benchmark.py \
+  --root /path/to/pinned/CFU-Playground --output /tmp/new-cfu-sha256-evaluation
+```
+
+It retains the original 475 benchmark repetitions and checks the complete 32-byte
+digest (strengthening the upstream eight-byte check). It compares baseline,
+individual three/four-input operations, their combination, and a pipelined
+combination on the full VexRiscv SoC. All variants use identical freestanding
+memory helpers. This tests runtime with the two-instruction transfer cost present;
+it does not implement automatic Seal5 matching or establish physical timing.
+
+The SHA experiment also includes a conventional two-input, one-instruction control
+for `h + Sigma1(e)`, leaving Choice and Majority native. This checks whether the
+larger four-input sequence helps beyond that particular one-word CFU, without
+claiming it is the best possible two-input instruction set.
