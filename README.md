@@ -520,3 +520,8 @@ reuse and native resource/timing reports. CVA5 uses sv2v, banked local memory
 and an open AXI UART; it requires an embedded firmware image. See the
 [F4PGA guide](scripts/fpga_syn/f4pga/README.md) for runtime installation,
 firmware embedding, openFPGALoader execution and current support limits.
+
+CFU-Playground FPGA synthesis supports opt-in timing-guided pipeline trials with
+`CFU_AUTO_PIPELINE=1`. The gate checks routed CFU datapath paths before adding
+stages and rechecks trial timing. See the [CFU synthesis guide](cfg/cfu_playground/README.md)
+and [validation results](reports/cfu-auto-pipeline-20261121/report.md).
