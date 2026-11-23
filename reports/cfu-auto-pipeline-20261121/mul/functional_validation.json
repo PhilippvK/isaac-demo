@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "vectors": 260,
+  "tool": "Icarus Verilog",
+  "response_latency_cycles": 3,
+  "checks": [
+    "wraparound",
+    "input changes during execution",
+    "response backpressure"
+  ],
+  "rtl_sha256": "119d44904485d1643873e34fca76dc0399473b2f3785f65edba42cdc5a23f0c1",
+  "testbench_sha256": "0bfc6b8072e9d1cfc1186e1d77e25e26064194a869ecf7173d9eb67b4a082525"
+}

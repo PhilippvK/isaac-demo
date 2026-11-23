@@ -1,0 +1,7 @@
+{
+  "toolkit_commit": "bf874c0",
+  "root_implementation_commit": "aa58fd9",
+  "hardware_programming": false,
+  "validation_suite": "81 passed with pinned F4PGA Yosys",
+  "cfu_playground_revision": "7f8ec4147b39db98534f8a10f9ddb1c26aca5648"
+}
