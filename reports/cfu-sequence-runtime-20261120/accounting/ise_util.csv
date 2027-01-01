@@ -1,5 +1,0 @@
-instr,n_total,n_used_static,n_used_dynamic,n_used_static_rel,n_used_dynamic_rel,used_static,used_dynamic,used_only_static
-,3.0,2.0,2.0,0.6666666666666666,0.6666666666666666,,,
-SHA_CH3,,,,,,False,False,False
-SHA_MAJ3,,,,,,True,True,False
-SHA_ROUND4,,,,,,True,True,False

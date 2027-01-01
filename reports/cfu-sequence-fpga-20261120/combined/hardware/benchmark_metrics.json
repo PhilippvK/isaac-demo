@@ -1,7 +1,0 @@
-{
-  "cycles": 4306997,
-  "instructions": 3041017,
-  "runner": "fpga",
-  "validation": true,
-  "board": "digilent_arty_a7_100"
-}

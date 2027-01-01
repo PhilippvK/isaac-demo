@@ -1,9 +1,0 @@
-{
-  "passed": true,
-  "vectors": 260,
-  "response_latency_cycles": 3,
-  "multiplies": 3,
-  "adds": 2,
-  "diagnostic_only": true,
-  "rtl_sha256": "119d44904485d1643873e34fca76dc0399473b2f3785f65edba42cdc5a23f0c1"
-}

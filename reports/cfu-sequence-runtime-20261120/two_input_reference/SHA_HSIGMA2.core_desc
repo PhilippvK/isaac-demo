@@ -1,5 +1,0 @@
-import "RVI.core_desc"
-InstructionSet XIsaac extends RV32I { instructions { SHA_HSIGMA2 {
-operands: { unsigned<5> rd [[is_reg]] [[reg_class="GPR"]] [[reg_type="s32"]] [[out]]; unsigned<5> a [[is_reg]] [[reg_class="GPR"]] [[reg_type="s32"]] [[in]]; unsigned<5> b [[is_reg]] [[reg_class="GPR"]] [[reg_type="s32"]] [[in]]; }
-encoding: auto; assembly: { "sha_hsigma2", "{name(rd)}, {name(a)}, {name(b)}" };
-behavior: { if(rd != 0) X[rd] = X[a] + (((X[b] >> 6) | (X[b] << 26)) ^ ((X[b] >> 11) | (X[b] << 21)) ^ ((X[b] >> 25) | (X[b] << 7))); } } } }

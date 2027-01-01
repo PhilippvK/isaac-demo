@@ -1,9 +1,0 @@
-{
-  "parent": "ce0cb68",
-  "toolkit": "74b1364",
-  "evaluation": "reports/cfu-sequence-runtime-20261120",
-  "host": "ryloth.eda.cit.tum.de",
-  "board_serial": "210319C08AE1",
-  "note": "Build and run JSON retain original absolute paths; archived bitstreams are gzip compressed. SHA256 refers to decompressed bitstream.",
-  "fpga_integration_commit": "4e5b4e0"
-}

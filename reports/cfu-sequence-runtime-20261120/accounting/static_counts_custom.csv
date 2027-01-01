@@ -1,5 +1,0 @@
-instr,count,rel_count,estimated_reduction,estimated_reduction_rel,estimated_reduction_rel_scaled,instructions_per_invocation,emitted_instruction_count
-,48,0.06597938144329897,384,0.20880913539967375,1.0,,
-SHA_CH3,0,0.0,0,0.0,0.0,2.0,0.0
-SHA_MAJ3,24,0.032989690721649485,48,0.026101141924959218,0.125,2.0,48.0
-SHA_ROUND4,24,0.032989690721649485,336,0.18270799347471453,0.875,2.0,48.0

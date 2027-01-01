@@ -28,3 +28,6 @@
 [submodule "isaac-docker-service"]
 	path = isaac-docker-service
 	url = git@github.com:PhilippvK/isaac-docker-service.git
+[submodule "reports"]
+	path = reports
+	url = git@github.com:PhilippvK/isaac-demo-reports.git
