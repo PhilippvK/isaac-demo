@@ -19,6 +19,11 @@ def main():
     parser.add_argument("--support-dir", type=Path, required=True)
     parser.add_argument("--gnu", type=Path, required=True)
     parser.add_argument("--selection", choices=("combined", "filtered_selected"), default="filtered_selected")
+    parser.add_argument("--pipeline-config", type=Path, help="Optional weighted CFU pipeline YAML")
+    parser.add_argument("--auto-pipeline", action="store_true", help="Try stages only for a critical CFU datapath (FPGA synthesis only)")
+    parser.add_argument("--auto-pipeline-config", type=Path, help="Trial configuration for --auto-pipeline")
+    parser.add_argument("--auto-pipeline-minimum-slack-ns", type=float, default=0.0)
+    parser.add_argument("--clock-hz", type=int, default=50000000, help="FPGA system clock request")
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--instruction-trace", action="store_true")
     parser.add_argument("--runner", choices=("verilator", "renode", "fpga"), default="verilator")
@@ -38,7 +43,13 @@ def main():
         parser.error("FPGA execution requires --board-serial and --serial-port")
     if args.synthesize_only and args.runner != "fpga":
         parser.error("--synthesize-only requires --runner fpga")
+    if args.auto_pipeline and (args.runner != "fpga" or not args.synthesize_only or args.pipeline_config):
+        parser.error("--auto-pipeline requires FPGA --synthesize-only and no manual --pipeline-config")
+    if args.auto_pipeline_config and not args.auto_pipeline:
+        parser.error("--auto-pipeline-config requires --auto-pipeline")
     output = work / ("cfu_evaluation_" + args.selection + ("_" + args.runner if args.runner != "verilator" else ""))
+    if args.auto_pipeline:
+        output = output.with_name(output.name + "_auto_pipeline")
     index = work / (args.selection + "_index.yml")
     manifest = work / "cfu_manifest.json"
     candidates = yaml.safe_load(index.read_text())["candidates"]
@@ -52,11 +63,13 @@ def main():
         subprocess.run(list(map(str, command)), check=True, stdout=stdout)
     def python(script, *options):
         execute([sys.executable, scripts / script, *options])
+    pipeline_args = [] if args.pipeline_config is None else ["--pipeline-config", args.pipeline_config]
     execute([sys.executable, "-m", "isaac_toolkit.generate.hardware.cfu", "--index", index,
-             "--manifest", manifest, "--output", output / "rtl"])
+             "--manifest", manifest, "--output", output / "rtl", *pipeline_args])
     rtl = output / "rtl/cfu.sv"
     if args.runner == "fpga":
-        python("cfu_arty.py", "--root", args.root, "--cfu", rtl, "--output", output / "soc")
+        python("cfu_arty.py", "--root", args.root, "--cfu", rtl, "--output", output / "soc",
+               "--clock-hz", args.clock_hz)
     else:
         python("cfu_playground_sim.py", "--root", args.root, "--cfu", rtl,
                "--output", output / "soc")
@@ -67,6 +80,7 @@ def main():
                  "-DCFU_RTL=" + str(rtl)])
         execute(["cmake", "--build", bridge, "-j", "4"])
     rows = []
+    builds = {}
     for variant, arch in (("baseline", "rv32im_zicsr_zifencei"), ("extended", extended_arch)):
         firmware = output / variant
         python("cfu_build_embench.py", "--compiler", compiler, "--gnu", args.gnu,
@@ -92,7 +106,19 @@ def main():
             build_args = ["--baseline"] if variant == "baseline" else []
             python("cfu_arty.py", "--root", args.root, "--cfu", rtl,
                    "--firmware", firmware / "firmware.bin", "--output", firmware / "gateware_build",
-                   "--vivado", args.vivado, "--build", *build_args)
+                   "--vivado", args.vivado, "--clock-hz", args.clock_hz, "--build", *build_args)
+            builds[variant] = firmware / "gateware_build"
+            if args.auto_pipeline and variant == "extended":
+                auto = firmware / "auto_pipeline"
+                options = [] if args.auto_pipeline_config is None else ["--pipeline-config", args.auto_pipeline_config]
+                python("cfu_auto_pipeline.py", "--root", args.root, "--index", index,
+                       "--manifest", manifest, "--firmware", firmware / "firmware.bin", "--output", auto,
+                       "--vivado", args.vivado, "--clock-hz", args.clock_hz,
+                       "--baseline-build", builds[variant],
+                       "--minimum-slack-ns", args.auto_pipeline_minimum_slack_ns, *options)
+                selected = json.loads((auto / "auto_pipeline.json").read_text())["selected"]
+                if selected:
+                    builds[variant] = Path(selected["build"])
             if args.synthesize_only:
                 continue
             python("cfu_fpga_run.py", "--root", args.root, "--vivado", args.vivado,
@@ -114,8 +140,8 @@ def main():
         rows.append({"variant": variant, "arch": arch, "runner": args.runner, "validation": metrics["validation"],
                      cycle_field: metrics[cycle_field], "instructions": metrics["instructions"]})
     if args.runner == "fpga":
-        python("cfu_fpga_report.py", "--baseline", output / "baseline/gateware_build",
-               "--extended", output / "extended/gateware_build", "--output", output / "resource_comparison.json")
+        python("cfu_fpga_report.py", "--baseline", builds["baseline"],
+               "--extended", builds["extended"], "--output", output / "resource_comparison.json")
     if args.synthesize_only:
         return
     for row in rows:

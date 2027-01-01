@@ -1,0 +1,7 @@
+# Optional illustrative costs, not measured delays or clock-cycle latencies.
+# Enable with CFU_PIPELINE_CONFIG=/absolute/path/to/this/file.
+pipeline:
+  stage_budget: 4
+  default_weight: 1
+  weights:
+    MUL: 3

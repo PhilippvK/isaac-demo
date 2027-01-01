@@ -238,3 +238,219 @@ is needed before treating that whole difference as an isolated CFU speedup.
 The programming runner clears UART output through a handshake immediately
 before configuration, avoiding boot output from the previously loaded image
 when the FTDI port opens.
+
+## Optional weighted CFU pipelines
+
+CFU RTL generation can partition each candidate's RISC-V operation DAG across
+registered stages. The default remains the original one-cycle response. Enable
+pipeline placement in `demo_cfu` with:
+
+```bash
+export CFU_PIPELINE_CONFIG="$PWD/cfg/cfu_playground/pipeline.yaml"
+```
+
+The same file can be passed directly to `scripts/cfu_evaluate.py` or
+`python -m isaac_toolkit.generate.hardware.cfu` with `--pipeline-config`.
+For example:
+
+```yaml
+pipeline:
+  stage_budget: 4
+  default_weight: 1
+  weights:
+    MUL: 3
+```
+
+Weights are positive integer estimates of **combinational delay**, not cycle
+latencies. They use the candidate's operation names (`ADD`, `ADDI`, `MUL`, etc.);
+unknown names are rejected. The example is illustrative and has not been
+calibrated against FPGA or ASIC timing. Longnail resource-library files are a
+separate schema and cannot be passed here. There is no resource sharing.
+
+The scheduler follows dependencies, retaining parallel work within a stage.
+It cuts before an operation when the accumulated weight would exceed the budget.
+Casts and temporary aliases carry zero scheduling weight; typed assignments still
+preserve their truncation and signedness. Values needed in later stages, including
+original operands and shorter parallel paths, pass through matching registers.
+An individual operation heavier than the budget is rejected: surrounding registers
+cannot internally pipeline a multiplier or other indivisible operator.
+
+All operations in a generated CFU are padded to the same response latency,
+reported in `cfu_rtl.json`, alongside normalized configuration, per-operation
+stage assignments and pipeline register-bit counts. Stage zero computes before
+the accepting edge; a one-stage design has the original one-cycle response.
+A three-stage design produces its response at the third edge counting the
+accepting edge as the first. Reported latency excludes response backpressure.
+
+The interface allows one operation in flight. Inputs and function ID may change
+after acceptance without affecting that operation. Commands stall during
+computation; responses remain stable until accepted. Reset cancels pending work.
+At completion, a ready consumer permits another command at the following edge;
+the minimum command initiation interval equals the reported response latency.
+Internal datapath registers run freely; they are not reset or clock-gated, and
+are ignored until an accepted operation reaches its result stage.
+
+This option changes hardware timing, not instruction encoding or mathematical
+semantics. It does not add compiler sequences, 3+ inputs, split-phase execution,
+or automatic pipeline-aware selection costs. Existing fake-HLS/ISS selection
+costs do not model the added latency. Pipelining at an unchanged system clock
+usually increases cycles; any clock-frequency or execution-time benefit needs
+actual synthesis and benchmark measurements. If all operations fit the budget,
+no internal pipeline registers or multi-cycle controller are added.
+
+Run the generated-RTL protocol and arithmetic regressions with Icarus Verilog:
+
+```bash
+source scripts/env.sh
+python -m pytest isaac-toolkit/tests/unit-tests/backend/test_cfu_pipeline.py -q
+```
+
+## Experimental three/four-input instruction sequences
+
+The separate `isaac_toolkit.generate.hardware.cfu_sequence` target emits pure
+three/four-input operations using an explicit two-instruction protocol:
+
+| Phase | rs1 | rs2 | rd | Effect |
+|---|---|---|---|---|
+| Prepare F | input 0 | input 1 | x0 | Store operands and tag; acknowledge zero |
+| Execute F, three inputs | input 2 | x0 | result | Compute F and consume preparation |
+| Execute F, four inputs | input 2 | input 3 | result | Compute F and consume preparation |
+
+Each operation has distinct prepare/execute function IDs. One shared preparation
+slot means a subsequent preparation replaces both stored operands and the tag.
+Any recognized execute consumes that slot, including mismatched-tag execution.
+A missing/mismatched preparation returns `0xBAD0CF00` immediately and sets the
+internal sticky `protocol_error` diagnostic (visible in RTL simulation, cleared
+by reset). This is not an architectural exception or a unique error channel:
+a legitimate result can have the same bit pattern. Unknown function IDs return
+zero and preserve preparation. Reset discards preparation and pending execution.
+
+Prepare has one-cycle response latency. Successful execute uses the optional
+weighted pipeline and its reported latency, with all selected operations padded
+to the same number of stages. Invalid execute acknowledges an error in one cycle.
+Commands stall during computation or blocked responses. Both prepare and execute
+produce one response; writing the prepare result to x0 does not remove that
+handshake. Internal pipeline registers retain each accepted operation's operands.
+
+**Single context only:** interrupt handlers and other execution contexts must not
+use this CFU. Compiler adjacency cannot prevent interrupt-time corruption of the
+preparation slot. The generated combined C wrapper emits both instructions in
+one volatile inline-assembly block with a memory clobber. It does not disable
+interrupts or implement CFU state save/restore. Separate `_prepare` and `_execute`
+wrappers are also available for explicit protocol use; callers own sequencing.
+
+This target expects a standard candidate index whose `EncodingPolicy` is
+`cfu_sequence`, with three/four GPR IN operands and one GPR OUT operand. The
+original operand order defines input 0 through input 3. Its pure typed trees use
+the existing arithmetic/logic/shift lowering; loads, stores, branches, tied
+operands, immediates and other unsupported operations remain rejected. Semantic
+CoreDSL can describe all inputs, but is not encoded as one physical instruction.
+
+```bash
+source scripts/env.sh
+python -m isaac_toolkit.generate.hardware.cfu_sequence \
+  --index /path/to/sequence-index.yml \
+  --manifest /path/to/sequence-manifest.json \
+  --output /path/to/generated-sequence-cfu --allocate
+```
+
+Add `--pipeline-config` to enable weighted placement. `--allocate` permits new
+IDs; omit it to require reuse of an existing allocation. Each operation consumes
+two of the 1024 function IDs. The separate manifest binds operand order, semantic
+source and tree hashes, and never reinterprets an ordinary CFU ledger. Filtered
+sets retain their IDs. Output includes `cfu.sv`, `cfu_sequences.h`, a manifest
+snapshot and `cfu_sequence_rtl.json`. The disassembly verifier understands both
+manifest policies and checks preparation's rd=x0 and three-input execute's rs2=x0.
+The RTL ignores those unused fields; generated software emits their canonical
+zero encoding.
+
+This is the step-3 hardware/protocol implementation. The ordinary discovery/query,
+ETISS encoding and `demo_cfu` compiler path still target up to two inputs.
+Automatic Seal5 matching, pseudo-instruction expansion, state dependencies in
+compiler scheduling, and sequence-aware selection costs remain subsequent work.
+It is not yet a transparent three/four-input extension of the automatic flow.
+
+To build fresh firmware and evaluate the full pinned VexRiscv SoC in one-, two-,
+and three-stage execute modes:
+
+```bash
+source scripts/env.sh
+python scripts/cfu_sequence_evaluate.py \
+  --root /path/to/pinned/CFU-Playground --output /tmp/new-cfu-sequence-evaluation
+```
+
+This uses two explicit fused-DAG examples and inline-assembly wrappers, not Seal5
+selection patterns. Each mode must pass 390 firmware checks. RTL regressions also
+cover reset cancellation, backpressure, operand changes after acceptance, unknown
+functions and sticky diagnostics. Run them with:
+
+```bash
+source reports/f4pga-integration-20261112/runtime-env.sh  # pinned Yosys, if installed here
+source scripts/env.sh
+python -m pytest isaac-toolkit/tests/unit-tests/backend/test_cfu_sequence.py -q
+```
+
+### Sequence benefit accounting and program evaluation
+
+A sequence consumes **two physical instructions per logical invocation**. New ISE
+names tables carry `instructions_per_invocation`; generated sequence targets also
+write an annotated `sequence_index.yml`. Existing one-instruction tables default
+to one. The `cfu_sequence` policy enforces two and rejects contradictory metadata.
+
+Utilization reports distinguish execution/invocation `count` from
+`emitted_instruction_count`. Preparation traces use `<operation>.prepare`, while
+execute traces retain the logical operation name. Estimated instruction savings
+are `invocations * num_fused_instrs - emitted_instruction_count`, charging all
+preparations, including unused replacements. Per-function counts retain both
+phases. An unpaired dynamic execute histogram is rejected instead of assuming free input
+transfer. These are structural instruction estimates, not measured runtime gains.
+
+The `instructions_per_invocation` field survives count/utilization aggregation
+without being summed across programs. Sequence score/count annotations reject
+legacy CSVs lacking the two-instruction cost. Negative/zero net savings remain
+visible in reports and cannot become positive selection benefit. Encoding analysis
+charges two function IDs per sequence. Selection now applies encoding cost linearly
+with the requested coefficient; the previous implementation accidentally squared
+the per-instruction encoding cost by shadowing that coefficient.
+
+Measured instruction counts already include both phases and must not be charged
+again. Per-instruction annotations now expose `instruction_reduction_rel` separately
+from `runtime_reduction_rel`. Sequence runtime annotations require measured relative
+cycle counts (`Run Cycles (rel.)` or `Cycles (rel.)`); instruction counts alone
+leave runtime unavailable. Existing single-instruction instruction-count proxies
+are explicitly labelled `runtime_metric_basis: instruction_count_proxy`.
+
+For measured program results, use:
+
+```bash
+python -m isaac_toolkit.utils.annotate_sequence_measurements /path/to/index.yml \
+  --measurements /path/to/results.json --output /path/to/annotated-index.yml
+```
+
+The JSON contains one `baseline` row and validated variant rows with `cycles`,
+`instructions`, `operations` (logical names), and optional `pipeline`. Runtime
+reduction derives from cycles at the same clock. Candidate-set improvements stay
+set-scoped; only isolated, unpipelined measurements produce individual measured
+candidate gains. Estimates and measurements use distinct metric names.
+
+A reproducible program-level experiment manually inserts three-input SHA-256
+Choice/Majority and a four-input **partial round** expression into Embench's full
+`nettle-sha256` benchmark:
+
+```bash
+source scripts/env.sh
+python scripts/cfu_sequence_benchmark.py \
+  --root /path/to/pinned/CFU-Playground --output /tmp/new-cfu-sha256-evaluation
+```
+
+It retains the original 475 benchmark repetitions and checks the complete 32-byte
+digest (strengthening the upstream eight-byte check). It compares baseline,
+individual three/four-input operations, their combination, and a pipelined
+combination on the full VexRiscv SoC. All variants use identical freestanding
+memory helpers. This tests runtime with the two-instruction transfer cost present;
+it does not implement automatic Seal5 matching or establish physical timing.
+
+The SHA experiment also includes a conventional two-input, one-instruction control
+for `h + Sigma1(e)`, leaving Choice and Majority native. This checks whether the
+larger four-input sequence helps beyond that particular one-word CFU, without
+claiming it is the best possible two-input instruction set.

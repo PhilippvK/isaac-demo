@@ -16,20 +16,30 @@ from isaac_toolkit.generate.iss.cfu import CFUEncoder
 
 
 def verify(dump, manifest, expect_custom=True):
-    ledger = CFUEncoder(manifest, allow_new=False).data["instructions"]
-    by_id = {entry["function_id"]: (name, entry) for name, entry in ledger.items()}
+    policy = json.loads(manifest.read_text()).get("policy")
+    if policy == "cfu_sequence":
+        from isaac_toolkit.generate.hardware.cfu_sequence import physical_instructions
+
+        ledger = physical_instructions(manifest)
+        by_id = {entry["function_id"]: (name, entry) for name, entry in ledger.items()}
+    else:
+        ledger = CFUEncoder(manifest, allow_new=False).data["instructions"]
+        by_id = {entry["function_id"]: (name, entry) for name, entry in ledger.items()}
     counts = Counter()
     sites = []
     text = dump.read_text()
     if "Disassembly of section" not in text:
         raise ValueError("Expected objdump instruction disassembly")
     for line in text.splitlines():
-        match = re.match(r"^\s*([0-9a-fA-F]+):\s+([0-9a-fA-F]{8})\s+", line)
+        # GNU objdump separates decoded instruction text with a tab. Data
+        # symbols in executable sections have hex/ASCII rows instead, even
+        # with -d; these must never be interpreted as CUSTOM0 instructions.
+        match = re.match(r"^\s*([0-9a-fA-F]+):\s+([0-9a-fA-F]{8})[ ]*\t\S+", line)
         if not match:
             continue
         address, encoded = match.groups()
         word = int(encoded, 16)
-        if word & 0x7f != 0x0b:
+        if word & 0x7F != 0x0B:
             continue
         function_id = ((word >> 25) << 3) | ((word >> 12) & 7)
         if function_id not in by_id:
@@ -38,20 +48,32 @@ def verify(dump, manifest, expect_custom=True):
         if word & entry["mask"] != entry["code"]:
             raise ValueError(f"Invalid fixed fields for {name} at 0x{address}")
         counts[name] += 1
-        sites.append({"address": f"0x{address}", "word": f"0x{word:08x}",
-                      "instruction": name, "function_id": function_id,
-                      "rd": (word >> 7) & 31, "rs1": (word >> 15) & 31,
-                      "rs2": (word >> 20) & 31})
+        sites.append(
+            {
+                "address": f"0x{address}",
+                "word": f"0x{word:08x}",
+                "instruction": name,
+                "function_id": function_id,
+                "rd": (word >> 7) & 31,
+                "rs1": (word >> 15) & 31,
+                "rs2": (word >> 20) & 31,
+            }
+        )
     if bool(sites) != expect_custom:
-        raise ValueError("Expected custom instructions" if expect_custom else
-                         "Baseline unexpectedly contains custom instructions")
-    return {"static_encoding_validation": "passed", "disassembly": str(dump.resolve()),
-            "disassembly_sha256": hashlib.sha256(dump.read_bytes()).hexdigest(),
-            "manifest": str(manifest.resolve()),
-            "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
-            "static_custom_instruction_count": len(sites),
-            "instruction_counts": dict(counts), "sites": sites,
-            "execution_validation": "not checked by this verifier"}
+        raise ValueError(
+            "Expected custom instructions" if expect_custom else "Baseline unexpectedly contains custom instructions"
+        )
+    return {
+        "static_encoding_validation": "passed",
+        "disassembly": str(dump.resolve()),
+        "disassembly_sha256": hashlib.sha256(dump.read_bytes()).hexdigest(),
+        "manifest": str(manifest.resolve()),
+        "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
+        "static_custom_instruction_count": len(sites),
+        "instruction_counts": dict(counts),
+        "sites": sites,
+        "execution_validation": "not checked by this verifier",
+    }
 
 
 if __name__ == "__main__":
